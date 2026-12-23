@@ -1,0 +1,233 @@
+{
+  "schema": "shuttlelab-decision-v1",
+  "opponent": "Control",
+  "kernel_sha256": "016243233d92d2561a6641633ec56c9a48b30da75803c308fd15c19352a492ce",
+  "seed": 6103,
+  "rally": {
+    "server": 1,
+    "winner": 1,
+    "score_before": null,
+    "strokes": [
+      {
+        "stroke": 1,
+        "hitter": 1,
+        "type": "SERVE",
+        "state": "START|SERVE|1|1",
+        "sampled_metadata": {
+          "shot_type": "發短球",
+          "zone": 7,
+          "hit_area": null,
+          "player_location_area": 8,
+          "opponent_location_area": 8,
+          "hit_height": 2,
+          "landing_height": 2
+        },
+        "terminal_probabilities": {
+          "continue": 0.9876106194690265,
+          "p1_win": 0.0017699115044247787,
+          "p2_win": 0.010619469026548672
+        },
+        "next_hitter": 2,
+        "outcome": "continue",
+        "markov_next": {
+          "NET": 0.35663082437275984,
+          "LIFT": 0.15949820788530467,
+          "CLEAR": 0.10752688172043011,
+          "ATTACK": 0.16129032258064516,
+          "DROP": 0.12186379928315412,
+          "DRIVE": 0.0931899641577061
+        },
+        "rf_next_raw": {
+          "NET": 0.22775754766350542,
+          "LIFT": 0.16308006731635138,
+          "CLEAR": 0.12046227769954794,
+          "ATTACK": 0.13778512692919612,
+          "DROP": 0.13987612009437994,
+          "DRIVE": 0.21103886029701788
+        },
+        "baseline_hybrid_next": {
+          "NET": 0.3115251775245209,
+          "LIFT": 0.1607518586861711,
+          "CLEAR": 0.1120542703131214,
+          "ATTACK": 0.15306350410263805,
+          "DROP": 0.12816811156708321,
+          "DRIVE": 0.13443707780646527
+        },
+        "executed_next_distribution": {
+          "NET": 0.39584942271394535,
+          "LIFT": 0.1276653041472583,
+          "CLEAR": 0.11568808847795115,
+          "ATTACK": 0.09116954680096696,
+          "DROP": 0.16286090702949022,
+          "DRIVE": 0.10676673083038811
+        },
+        "opponent_prediction": {
+          "NET": 0.39584942271394535,
+          "LIFT": 0.1276653041472583,
+          "CLEAR": 0.11568808847795115,
+          "ATTACK": 0.09116954680096696,
+          "DROP": 0.16286090702949022,
+          "DRIVE": 0.10676673083038811
+        },
+        "sampled_next_type": "NET"
+      },
+      {
+        "stroke": 2,
+        "hitter": 2,
+        "type": "NET",
+        "state": "SERVE|NET|2|2",
+        "sampled_metadata": {
+          "shot_type": "擋小球",
+          "zone": 8,
+          "hit_area": 8,
+          "player_location_area": 8,
+          "opponent_location_area": 9,
+          "hit_height": 2,
+          "landing_height": 2
+        },
+        "terminal_probabilities": {
+          "continue": 0.9698492462311558,
+          "p1_win": 0.03015075376884422,
+          "p2_win": 0.0
+        },
+        "next_hitter": 1,
+        "outcome": "continue",
+        "markov_next": {
+          "NET": 0.45077720207253885,
+          "LIFT": 0.47150259067357514,
+          "CLEAR": 0.0,
+          "ATTACK": 0.010362694300518135,
+          "DROP": 0.0,
+          "DRIVE": 0.06735751295336788
+        },
+        "rf_next_raw": {
+          "NET": 0.2953807574097737,
+          "LIFT": 0.525315020552009,
+          "CLEAR": 0.002392475437963863,
+          "ATTACK": 0.008970970324873121,
+          "DROP": 0.003147434788538291,
+          "DRIVE": 0.16479334148684185
+        },
+        "baseline_hybrid_next": {
+          "NET": 0.3971585243402584,
+          "LIFT": 0.49128953610486137,
+          "CLEAR": 0.0,
+          "ATTACK": 0.00989477656991039,
+          "DROP": 0.0,
+          "DRIVE": 0.10165716298496995
+        },
+        "executed_next_distribution": {
+          "NET": 0.2663188567510554,
+          "LIFT": 0.6588788081864686,
+          "CLEAR": 0.0,
+          "ATTACK": 0.006635047273083414,
+          "DROP": 0.0,
+          "DRIVE": 0.06816728778939264
+        },
+        "decision": {
+          "candidate_win_probability": {
+            "Balanced": 0.5348987915553964,
+            "Attack": 0.534336690465989,
+            "Control": 0.5311753234631748,
+            "NET focus": 0.5295587922483077,
+            "LIFT focus": 0.5386833674446531,
+            "CLEAR focus": 0.5348987915553964,
+            "ATTACK focus": 0.5353940760089936,
+            "DROP focus": 0.5348987915553964,
+            "DRIVE focus": 0.536094029049659
+          },
+          "selected_strategy": "LIFT focus",
+          "conditional_on_continuation": true,
+          "rollout_continuation": "Attack",
+          "planning_budget_per_post_state": 2048
+        },
+        "sampled_next_type": "NET"
+      },
+      {
+        "stroke": 3,
+        "hitter": 1,
+        "type": "NET",
+        "state": "NET|NET|3|1",
+        "sampled_metadata": {
+          "shot_type": "放小球",
+          "zone": 7,
+          "hit_area": 7,
+          "player_location_area": 7,
+          "opponent_location_area": 8,
+          "hit_height": 2,
+          "landing_height": 2
+        },
+        "terminal_probabilities": {
+          "continue": 0.9310344827586207,
+          "p1_win": 0.011494252873563218,
+          "p2_win": 0.05747126436781609
+        },
+        "next_hitter": 2,
+        "outcome": "continue",
+        "markov_next": {
+          "NET": 0.2222222222222222,
+          "LIFT": 0.6790123456790124,
+          "CLEAR": 0.0,
+          "ATTACK": 0.04938271604938271,
+          "DROP": 0.012345679012345678,
+          "DRIVE": 0.037037037037037035
+        },
+        "rf_next_raw": {
+          "NET": 0.18373734776190329,
+          "LIFT": 0.6406782022906448,
+          "CLEAR": 0.002606891155268576,
+          "ATTACK": 0.04752793276619667,
+          "DROP": 0.011250061848685695,
+          "DRIVE": 0.11419956417730118
+        },
+        "baseline_hybrid_next": {
+          "NET": 0.20894315838615332,
+          "LIFT": 0.6662032472666023,
+          "CLEAR": 0.0,
+          "ATTACK": 0.048778047571542534,
+          "DROP": 0.011973137438195641,
+          "DRIVE": 0.06410240933750615
+        },
+        "executed_next_distribution": {
+          "NET": 0.2983955747628799,
+          "LIFT": 0.5946357086194404,
+          "CLEAR": 0.0,
+          "ATTACK": 0.032653513400509177,
+          "DROP": 0.017099058208847814,
+          "DRIVE": 0.05721614500832273
+        },
+        "opponent_prediction": {
+          "NET": 0.2983955747628799,
+          "LIFT": 0.5946357086194404,
+          "CLEAR": 0.0,
+          "ATTACK": 0.032653513400509177,
+          "DROP": 0.017099058208847814,
+          "DRIVE": 0.05721614500832273
+        },
+        "sampled_next_type": "LIFT"
+      },
+      {
+        "stroke": 4,
+        "hitter": 2,
+        "type": "LIFT",
+        "state": "NET|LIFT|4|2",
+        "sampled_metadata": {
+          "shot_type": "挑球",
+          "zone": 3,
+          "hit_area": 1,
+          "player_location_area": 8,
+          "opponent_location_area": 8,
+          "hit_height": 2,
+          "landing_height": 1
+        },
+        "terminal_probabilities": {
+          "continue": 0.9511278195488722,
+          "p1_win": 0.03759398496240601,
+          "p2_win": 0.011278195488721804
+        },
+        "next_hitter": null,
+        "outcome": "P1"
+      }
+    ]
+  }
+}

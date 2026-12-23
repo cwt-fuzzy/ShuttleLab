@@ -1,0 +1,10 @@
+if(document.querySelector('nav a[href="/validation"]'))document.querySelector('nav a[href="/validation"]').className='on';
+const t=a.games.slice(0,18),f=x=>x.toFixed(2),names={Balanced:'均衡',Attack:'进攻',Control:'控制'},modes={known:'已知',infer:'在线'};
+const stats=[128,512,2048].map(b=>({b,...Object.fromEntries(['known','infer'].map(m=>{const v=t.filter(r=>r.mode===m&&r.budget===b);return [m,{ms:Math.max(...v.map(r=>r.step.p95_ms)),regret:v.reduce((s,r)=>s+r.regret_pp,0)/v.length}]}))}));
+document.querySelector('#budgetRows').innerHTML=stats.map(r=>'<tr><td>'+r.b+'</td><td>'+f(r.known.ms)+'</td><td>'+f(r.infer.ms)+'</td><td>'+f(r.known.regret)+'</td><td>'+f(r.infer.regret)+'</td></tr>').join('');
+document.querySelector('#detailRows').innerHTML=t.map(r=>'<tr><td>'+modes[r.mode]+'</td><td>'+names[r.style]+'</td><td>'+r.budget+'</td><td>'+r.seed+'</td><td>'+r.score.join(':')+'</td><td>'+r.strokes+'</td><td>'+f(r.step.p95_ms)+'</td><td>'+f(r.regret_pp)+'</td></tr>').join('');
+let v='<svg class="chart" viewBox="0 0 680 226" role="img" aria-label="逐拍P95延迟与预算"><text x="20" y="17">P95 (ms)</text><circle cx="442" cy="15" r="5" fill="#74b5f2"/><text x="453" y="19">已知风格</text><circle cx="545" cy="15" r="5" fill="#58c5a8"/><text x="556" y="19">在线识别</text>';
+const chartTop=35,y0=185,max=Math.ceil(Math.max(...stats.map(r=>Math.max(r.known.ms,r.infer.ms)))/5)*5,Y=x=>y0-(y0-chartTop)*x/max;
+for(let i=0;i<=max;i+=5)v+='<path d="M55 '+Y(i)+' H655" stroke="var(--line)"/><text x="45" y="'+(Y(i)+4)+'" text-anchor="end">'+i+'</text>';
+stats.forEach((r,i)=>{const x=150+i*205;for(const [j,m] of ['known','infer'].entries()){const x0=x-40+j*43,y=Y(r[m].ms);v+='<rect x="'+x0+'" y="'+y+'" width="36" height="'+(y0-y)+'" rx="3" fill="'+(j?'#58c5a8':'#74b5f2')+'"/><text x="'+(x0+18)+'" y="'+(y-5)+'" text-anchor="middle">'+f(r[m].ms)+'</text>'}v+='<text x="'+x+'" y="205" text-anchor="middle">'+r.b+'</text>'});
+v+='<text x="655" y="220" text-anchor="end">MC / 后继状态</text></svg>';document.querySelector('#performance').innerHTML=v;

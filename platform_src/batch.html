@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShuttleLab · 战术对照科研实验报告</title><style>{{css|safe}}</style><body>{% if not portable %}{{nav|safe}}{% endif %}
+<main class="paper wrap"><div class="row head"><div><div class="kicker">SHUTTLELAB　 /　 PAIRED EXPERIMENT</div><h1>羽毛球战术对照实验报告</h1><p id="meta"></p></div><div class="actions">{% if not portable %}<a href="/advisor?source={{sid}}" class="btn">查看推荐</a><a href="?download" class="btn primary">↓ 下载离线报告</a>{% endif %}<button onclick="window.print()">打印 / PDF</button></div></div>
+<div id="kpis" class="four"></div><div class="panel"><h2>实验设计</h2><div id="design"></div></div><div id="results"></div>
+<div class="panel long"><div class="subhead"><h2>全部实验组汇总</h2><p>使用各组自身有效局，配对样本存在缺失时可能与上方排名不同。</p></div><div class="scroll" id="raw"></div></div>
+<div class="panel"><h2>解释范围</h2><p class="gap">以模拟单局为统计单位。Wilson 95% 区间描述单策略胜率。领先者与备选按相同种子和初始发球方配对，差值采用配对 Bootstrap 描述性区间。双侧精确 McNemar 检验在每种对手下按全部策略对做 Bonferroni 校正。样本完整配对、至少 30 局且领先者对所有其他策略均为正差且校正 p &lt; 0.05，才将领先标为有统计支持。</p><p class="gap">筛选与评价在同一模拟实验内完成。不同对手之间未联合校正。模型假定对手动作按设定权重采样，终止概率由训练转移表给出。实际选手胜率与真实因果效果需要额外验证。</p></div>
+<footer>ShuttleLab V2 · 4E　/　{{sid}}　/　模型 SHA-256　{{a.kernel}}</footer></main><script>const a={{a|tojson}};{{js|safe}}</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "fixtures": 1691,
+  "combinations": {
+    "H2_W1": 530,
+    "H1_W2": 496,
+    "H2_W2": 345,
+    "H1_W1": 320
+  },
+  "landing_checks": 11837,
+  "hud_checks": 6764
+}

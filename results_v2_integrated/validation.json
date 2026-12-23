@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "kernel_sha256": "016243233d92d2561a6641633ec56c9a48b30da75803c308fd15c19352a492ce",
+  "games": [
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 2027,
+      "initial_server": 2,
+      "score": [
+        21,
+        10
+      ],
+      "expected_score": [
+        21,
+        10
+      ],
+      "strokes": 336,
+      "searches": 151,
+      "rollouts": 327168,
+      "checks": 151,
+      "step_ms_median": 0.14828849998593796,
+      "step_ms_p95": 3.9541599999779464,
+      "search_ms_median": 2.6491360000591158,
+      "predictions": 154,
+      "top1_sampled": 70,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 2026,
+      "initial_server": 1,
+      "score": [
+        21,
+        13
+      ],
+      "expected_score": [
+        21,
+        13
+      ],
+      "strokes": 263,
+      "searches": 0,
+      "rollouts": 0,
+      "checks": 0,
+      "step_ms_median": 0.09611100006168272,
+      "step_ms_p95": 0.15320500006055227,
+      "search_ms_median": null,
+      "predictions": 119,
+      "top1_sampled": 54,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 2027,
+      "initial_server": 2,
+      "score": [
+        20,
+        22
+      ],
+      "expected_score": [
+        20,
+        22
+      ],
+      "strokes": 404,
+      "searches": 180,
+      "rollouts": 407040,
+      "checks": 180,
+      "step_ms_median": 0.16566400000783688,
+      "step_ms_p95": 3.6746487000357315,
+      "search_ms_median": 2.655037000010907,
+      "predictions": 182,
+      "top1_sampled": 81,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 2026,
+      "initial_server": 1,
+      "score": [
+        21,
+        15
+      ],
+      "expected_score": [
+        21,
+        15
+      ],
+      "strokes": 264,
+      "searches": 0,
+      "rollouts": 0,
+      "checks": 0,
+      "step_ms_median": 0.09942100001580911,
+      "step_ms_p95": 0.2240801499738154,
+      "search_ms_median": null,
+      "predictions": 118,
+      "top1_sampled": 60,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 2027,
+      "initial_server": 2,
+      "score": [
+        21,
+        14
+      ],
+      "expected_score": [
+        21,
+        14
+      ],
+      "strokes": 383,
+      "searches": 174,
+      "rollouts": 385024,
+      "checks": 174,
+      "step_ms_median": 0.1752379999970799,
+      "step_ms_p95": 4.153443200016226,
+      "search_ms_median": 2.776426000025367,
+      "predictions": 174,
+      "top1_sampled": 90,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 2026,
+      "initial_server": 1,
+      "score": [
+        21,
+        19
+      ],
+      "expected_score": [
+        21,
+        19
+      ],
+      "strokes": 470,
+      "searches": 0,
+      "rollouts": 0,
+      "checks": 0,
+      "step_ms_median": 0.1073980000114716,
+      "step_ms_p95": 0.33558030002609435,
+      "search_ms_median": null,
+      "predictions": 217,
+      "top1_sampled": 114,
+      "parity": {
+        "p1": true,
+        "p2": true,
+        "rallies": true,
+        "strokes": true,
+        "lengths": true,
+        "searches": true,
+        "rollouts": true,
+        "decisions": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+name: ShuttleLab smoke tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements_live.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install runtime dependencies
+        run: python -m pip install -r requirements_live.txt
+      - name: Compile Python sources
+        run: python -m compileall -q .
+      - name: Validate decision engine
+        run: python test_decision.py
+      - name: Validate Flask platform
+        run: python test_platform.py
+      - name: Validate scoring frontend
+        run: node test_scoreboard.js

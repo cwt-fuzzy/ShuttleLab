@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ShuttleLab · 智能战术实验室</title><link rel="stylesheet" href="/lab/style.css"></head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><strong>ShuttleLab</strong><span class="brand-divider"></span><span class="section-name">智能战术实验室</span></div><div class="topright"><a class="navlink" href="/home">平台首页</a><a class="navlink" href="/review">赛后分析</a><span id="connection" class="connection"><i></i>连接本地引擎</span><a id="advisorLink" class="navlink" href="/advisor">智能战术决策 ↗</a><a class="navlink" href="/" target="_blank" rel="noopener">三维实时仿真 <span>↗</span></a><span class="version">V2.0</span></div></header>
+<main class="workspace">
+<div class="page-head"><div><div class="eyebrow">SHUTTLELAB / EXPERIMENTAL ANALYSIS</div><h1>战术对照实验</h1><p>使用同一比赛模型与配对随机种子，比较不同战术在三种对手条件下的比赛表现。</p></div><div class="sourcebox"><a id="batchReport" class="navlink" hidden>生成科研报告 ↗</a><span id="sourceBadge" class="badge">等待数据</span><button id="referenceBtn" class="quiet" type="button">载入基准实验</button></div></div>
+<div class="layout">
+<aside class="config panel">
+<div class="panel-head"><div><h2>实验配置</h2><p>设置批量模拟条件</p></div><span class="tiny">4A</span></div>
+<form id="configForm">
+<fieldset><legend>模拟对手 <span id="oppCount"></span></legend><div class="checks" id="oppOptions">
+<label><input type="checkbox" name="opponent" value="Balanced" checked><span>均衡型</span><small>Balanced</small></label>
+<label><input type="checkbox" name="opponent" value="Attack" checked><span>进攻型</span><small>Attack</small></label>
+<label><input type="checkbox" name="opponent" value="Control" checked><span>控制型</span><small>Control</small></label>
+</div></fieldset>
+<fieldset><legend>P1 对比策略 <span id="policyCount"></span></legend><div class="checks" id="policyOptions">
+<label><input type="checkbox" name="policy" value="Markov" checked><span>马尔可夫基准</span></label>
+<label><input type="checkbox" name="policy" value="Balanced" checked><span>固定均衡</span></label>
+<label><input type="checkbox" name="policy" value="Attack" checked><span>固定进攻</span></label>
+<label><input type="checkbox" name="policy" value="Control" checked><span>固定控制</span></label>
+<label class="adaptive"><input type="checkbox" name="policy" value="Adaptive" checked><span>AI 动态决策</span><small>MC</small></label>
+</div></fieldset>
+<fieldset><legend><label for="games">每组比赛局数</label></legend><div class="quick" id="quickGames"><button type="button" data-n="10">10 · 快速</button><button type="button" data-n="30">30</button><button type="button" data-n="100" class="selected">100</button></div><div class="inputline"><input id="games" type="number" min="1" max="300" step="1" value="100" required><span>局 / 实验组</span></div></fieldset>
+<fieldset><legend><label for="budget">蒙特卡洛搜索规模</label></legend><select id="budget"><option value="128">128 次 / 后继状态</option><option value="512" selected>512 次 / 后继状态</option><option value="2048">2048 次 / 后继状态</option></select><p class="micro">仅 AI 动态决策执行搜索。</p></fieldset>
+<div class="two-col"><fieldset><legend><label for="seed">随机种子</label></legend><input id="seed" type="number" min="0" max="4294967295" step="1" value="2026" required></fieldset><fieldset><legend><label for="service">首发球方</label></legend><select id="service"><option value="Alternate">交替平衡</option><option value="P1">P1 先发</option><option value="P2">P2 先发</option></select></fieldset></div>
+<div class="total"><div><span>预计实验规模</span><strong id="totalGames">1,500</strong></div><span id="totalGroups">15 组 × 100 局</span></div>
+<button type="submit" id="startBtn" class="primary"><span>▶</span> 开始批量实验</button><button type="button" id="cancelBtn" class="danger" disabled>■ 停止实验</button>
+<div id="formError" class="notice error" hidden role="alert"></div>
+</form>
+<div class="methodnote"><h3>对照实验原则</h3><p>各组使用同一组种子，首发球与计分规则一致。改变战术后模拟路径可以不同。</p><p>统计单位为独立比赛。胜率区间使用 Wilson 方法，组间差异采用配对种子 Bootstrap。</p></div>
+</aside>
+<section class="results">
+<div class="progress-box panel" aria-live="polite">
+<div class="progress-title"><div><span id="statusDot" class="statusdot"></span><strong id="statusTitle">等待实验</strong><span id="progressMode" class="muted">—</span></div><span id="progressCount" class="num">0 / 0</span></div>
+<div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div id="progressFill"></div></div>
+<div class="progress-meta"><span id="progressDetail">启动实验后将显示实时进度</span><span id="elapsed">耗时 —</span><span id="eta">预计剩余 —</span></div>
+</div>
+<div class="kpis">
+<div class="kpi panel"><span>有效比赛</span><div><strong id="validKpi">—</strong><small>局</small></div><p id="validSub">已完成 / 目标</p></div>
+<div class="kpi panel"><span>已模拟回合</span><div><strong id="pointsKpi">—</strong><small>分</small></div><p id="strokesSub">累计击球 —</p></div>
+<div class="kpi panel"><span>MC 采样次数</span><div><strong id="rolloutsKpi">—</strong></div><p id="searchesSub">动态搜索 —</p></div>
+<div class="kpi panel accent"><span>当前对手 AI 胜率增量</span><div><strong id="deltaKpi">—</strong><small>pp</small></div><p id="deltaSub">相对基准 · 配对样本</p></div>
+</div>
+<div class="datasetbar panel"><div><span id="datasetLabel">实验结果</span><span id="datasetConfig" class="muted">未载入</span></div><div class="downloads"><button id="csvBtn" disabled>CSV</button><button id="jsonBtn" disabled>JSON 记录</button></div></div>
+<div class="charts">
+<article class="panel chart-card matrix-card"><div class="chart-head"><div><h2>战术胜率矩阵</h2><p>P1 获胜次数 / 有效比赛数</p></div><span class="chart-code">A</span></div><div id="matrix" class="matrix"></div><div class="heatlegend"><span>0%</span><div></div><span>100%</span></div><p class="micro" id="matrixCaption">点击单元格以联动右侧图表。</p></article>
+<article class="panel chart-card"><div class="chart-head"><div><h2>战术胜率与置信区间</h2><p>95% Wilson 区间 · 按对手比较</p></div><span class="chart-code">B</span></div><div class="chart-controls"><label>对手 <select id="oppFilter" aria-label="结果对手"></select></label><button class="icon-btn" data-svg="winChart" title="下载 SVG 图表">↓ SVG</button></div><div id="winChart" class="plot" aria-label="战术胜率图"></div></article>
+<article class="panel chart-card"><div class="chart-head"><div><h2>配对胜率差异</h2><p>同种子组比较 · 95% 配对 Bootstrap 区间</p></div><span class="chart-code">C</span></div><div class="chart-controls"><label>参考策略 <select id="baseFilter" aria-label="参考策略"></select></label><button class="icon-btn" data-svg="deltaChart" title="下载 SVG 图表">↓ SVG</button></div><div id="deltaChart" class="plot" aria-label="配对胜率差异图"></div><p class="micro" id="pairNote">区间跨零时，暂不能确认胜率存在稳定提升。</p></article>
+<article class="panel chart-card"><div class="chart-head"><div><h2>回合拍数分布</h2><p>选中实验组 · 完整回合内击球数</p></div><span class="chart-code">D</span></div><div class="chart-controls"><label>策略 <select id="policyFilter" aria-label="结果策略"></select></label><button class="icon-btn" data-svg="histChart" title="下载 SVG 图表">↓ SVG</button></div><div id="histChart" class="plot" aria-label="回合拍数分布图"></div><div id="conditionStats" class="condition-stats"></div></article>
+</div>
+<article class="panel table-panel"><div class="chart-head"><div><h2>实验结果汇总</h2><p>点击任意实验组可定位相应图表。未完成回合上限的比赛不纳入胜率。</p></div><span id="groupCount" class="tiny">— 组</span></div><div class="table-scroll"><table><thead><tr><th>对手</th><th>策略</th><th>有效/已算</th><th>P1胜率</th><th>95% CI</th><th>平均净胜分</th><th>平均拍数</th><th>搜索次数</th></tr></thead><tbody id="tableBody"><tr><td colspan="8">等待实验结果</td></tr></tbody></table></div></article>
+<div class="disclaimer"><span class="statusdot neutral"></span> 结果为当前经验转移模型内的模拟统计。区间仅反映有限模拟样本的随机波动，不代表真实运动员比赛胜率的置信区间。<span id="kernelLabel"></span></div>
+</section>
+</div></main>
+<script src="/lab/app.js"></script></body></html>

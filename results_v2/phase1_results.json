@@ -1,0 +1,408 @@
+{
+  "train_matches": [
+    "AN_Se_Young_Akane_YAMAGUCHI_TotalEnergies_BWF_Thomas_and_Uber_Cup_Finals_2022_Semifinals",
+    "Akane_YAMAGUCHI_AN_Se_Young_DAIHATSU_YONEX_Japan_Open_2022_Finals",
+    "Chico_Aura_DWI_WARDOYO_LU_Guang_Zu_PERODUA_Malaysia_Masters_2022_Semifinals",
+    "He_Bing_Jiao_Chen_Yu_Fei_GWANGJU_YONEX_Korea_Masters_2022_Final",
+    "LEE_Zii_Jia_Kento_MOMOTA_Tota_Energies_BWF_Thomas_and_Uber_Cup_Finals_2022_Group D_Trim",
+    "Lee_Zii_Jia_Li_Shi_Feng_GR_TOYOTA_GAZOO_RACING_Thailand_Open_2022_Finals",
+    "Rasmus_GEMKE_LEE_Cheuk_Yiu_French_Open_2022_SemiFinals",
+    "Viktor_AXELSEN_Anthony_Sinisuka_GINTING_DAIHATSU_INDONESIA_MASTERS_2022_Semifinals"
+  ],
+  "test_matches": [
+    "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+    "CHEN_Yu_Fei_PUSARLA_V._Sindhu_Thailand_Open_2022_SemiFinals",
+    "Viktor_AXELSEN_Lakshya_SEN_YONEX_All_England_Open_2022_Finals"
+  ],
+  "train_rallies": 704,
+  "test_rallies": 229,
+  "train_samples": 6924,
+  "test_samples": 2327,
+  "excluded_train_targets": {
+    "OTHER": 50
+  },
+  "excluded_test_targets": {
+    "OTHER": 20
+  },
+  "opening_counts": {
+    "SERVE": 761,
+    "OTHER": 172
+  },
+  "train_class_counts": {
+    "DROP": 737,
+    "LIFT": 1431,
+    "NET": 2366,
+    "ATTACK": 1018,
+    "CLEAR": 740,
+    "DRIVE": 632
+  },
+  "test_class_counts": {
+    "DRIVE": 178,
+    "NET": 762,
+    "ATTACK": 384,
+    "LIFT": 530,
+    "CLEAR": 222,
+    "DROP": 251
+  },
+  "labels": [
+    "NET",
+    "LIFT",
+    "CLEAR",
+    "ATTACK",
+    "DROP",
+    "DRIVE"
+  ],
+  "selected": "RF-expanded-8",
+  "cv": [
+    {
+      "model": "RF-basic",
+      "folds": [
+        {
+          "accuracy": 0.44721906923950056,
+          "macro_f1": 0.40825408157203785,
+          "top2_accuracy": 0.7423382519863791,
+          "log_loss": 1.1540887066116685
+        },
+        {
+          "accuracy": 0.4658770445572476,
+          "macro_f1": 0.41705015411649066,
+          "top2_accuracy": 0.7766497461928934,
+          "log_loss": 1.159434274922491
+        },
+        {
+          "accuracy": 0.4289821736630247,
+          "macro_f1": 0.3820566303949693,
+          "top2_accuracy": 0.7314548591144335,
+          "log_loss": 1.187367646103186
+        },
+        {
+          "accuracy": 0.43212121212121213,
+          "macro_f1": 0.36850430232013026,
+          "top2_accuracy": 0.7260606060606061,
+          "log_loss": 1.2179092577465351
+        }
+      ],
+      "accuracy_mean": 0.4435498748952462,
+      "accuracy_std": 0.01687994613188051,
+      "macro_f1_mean": 0.393966292100907,
+      "macro_f1_std": 0.022562199797242895,
+      "top2_accuracy_mean": 0.7441258658385781,
+      "top2_accuracy_std": 0.022714946465820847,
+      "log_loss_mean": 1.1796999713459702,
+      "log_loss_std": 0.029356306172280026
+    },
+    {
+      "model": "RF-expanded-4",
+      "folds": [
+        {
+          "accuracy": 0.4648127128263337,
+          "macro_f1": 0.41949131356756714,
+          "top2_accuracy": 0.779228149829739,
+          "log_loss": 1.0701522504873908
+        },
+        {
+          "accuracy": 0.5346869712351946,
+          "macro_f1": 0.47010608288472455,
+          "top2_accuracy": 0.8217710095882684,
+          "log_loss": 1.060298696658689
+        },
+        {
+          "accuracy": 0.45543415756181715,
+          "macro_f1": 0.39492519320576597,
+          "top2_accuracy": 0.7498562392179413,
+          "log_loss": 1.0923147032044978
+        },
+        {
+          "accuracy": 0.5036363636363637,
+          "macro_f1": 0.4007894618592794,
+          "top2_accuracy": 0.7896969696969697,
+          "log_loss": 1.0885224997784195
+        }
+      ],
+      "accuracy_mean": 0.48964255131492723,
+      "accuracy_std": 0.03656757047703346,
+      "macro_f1_mean": 0.42132801287933425,
+      "macro_f1_std": 0.03416437980573219,
+      "top2_accuracy_mean": 0.7851380920832296,
+      "top2_accuracy_std": 0.029678783494136492,
+      "log_loss_mean": 1.0778220375322491,
+      "log_loss_std": 0.01517047965901489
+    },
+    {
+      "model": "RF-expanded-8",
+      "folds": [
+        {
+          "accuracy": 0.47048808172531215,
+          "macro_f1": 0.4323118559514967,
+          "top2_accuracy": 0.7797956867196367,
+          "log_loss": 1.0786751603081235
+        },
+        {
+          "accuracy": 0.5403271291596164,
+          "macro_f1": 0.48043454108706074,
+          "top2_accuracy": 0.8195149464184998,
+          "log_loss": 1.0728434477339237
+        },
+        {
+          "accuracy": 0.46003450258769407,
+          "macro_f1": 0.39834835708241045,
+          "top2_accuracy": 0.7521564117308798,
+          "log_loss": 1.0959995240867537
+        },
+        {
+          "accuracy": 0.5036363636363637,
+          "macro_f1": 0.4091876894831454,
+          "top2_accuracy": 0.7866666666666666,
+          "log_loss": 1.0995443231869733
+        }
+      ],
+      "accuracy_mean": 0.49362151927724657,
+      "accuracy_std": 0.036262720642072595,
+      "macro_f1_mean": 0.4300706109010283,
+      "macro_f1_std": 0.036441489346796675,
+      "top2_accuracy_mean": 0.7845334278839208,
+      "top2_accuracy_std": 0.02768257401930761,
+      "log_loss_mean": 1.0867656138289434,
+      "log_loss_std": 0.013010798828359945
+    },
+    {
+      "model": "ExtraTrees",
+      "folds": [
+        {
+          "accuracy": 0.463677639046538,
+          "macro_f1": 0.4262586956092321,
+          "top2_accuracy": 0.7735527809307605,
+          "log_loss": 1.071098267282381
+        },
+        {
+          "accuracy": 0.5290468133107727,
+          "macro_f1": 0.4687513189420444,
+          "top2_accuracy": 0.8082346305696559,
+          "log_loss": 1.0820278479080434
+        },
+        {
+          "accuracy": 0.4583093732029902,
+          "macro_f1": 0.40067290514713855,
+          "top2_accuracy": 0.7481311098332375,
+          "log_loss": 1.1011819654485817
+        },
+        {
+          "accuracy": 0.4951515151515152,
+          "macro_f1": 0.39022336253689893,
+          "top2_accuracy": 0.7824242424242425,
+          "log_loss": 1.1154130137794869
+        }
+      ],
+      "accuracy_mean": 0.48654633517795404,
+      "accuracy_std": 0.032663144613984396,
+      "macro_f1_mean": 0.4214765705588285,
+      "macro_f1_std": 0.034963438336437586,
+      "top2_accuracy_mean": 0.778085690939474,
+      "top2_accuracy_std": 0.024803264517717135,
+      "log_loss_mean": 1.0924302736046234,
+      "log_loss_std": 0.019732067049872123
+    },
+    {
+      "model": "HistGB",
+      "folds": [
+        {
+          "accuracy": 0.4460839954597049,
+          "macro_f1": 0.4037542277621477,
+          "top2_accuracy": 0.7622020431328036,
+          "log_loss": 1.1306790811080853
+        },
+        {
+          "accuracy": 0.5211505922165821,
+          "macro_f1": 0.45983199199524605,
+          "top2_accuracy": 0.7901861252115059,
+          "log_loss": 1.1061739090787528
+        },
+        {
+          "accuracy": 0.4456584243818286,
+          "macro_f1": 0.3911838782415047,
+          "top2_accuracy": 0.7366302472685451,
+          "log_loss": 1.1720013110616925
+        },
+        {
+          "accuracy": 0.5072727272727273,
+          "macro_f1": 0.41364457856293874,
+          "top2_accuracy": 0.7903030303030303,
+          "log_loss": 1.1308496405357666
+        }
+      ],
+      "accuracy_mean": 0.4800414348327107,
+      "accuracy_std": 0.03986144839818061,
+      "macro_f1_mean": 0.4171036691404593,
+      "macro_f1_std": 0.02993168904335833,
+      "top2_accuracy_mean": 0.7698303614789712,
+      "top2_accuracy_std": 0.02578065237272705,
+      "log_loss_mean": 1.1349259854460745,
+      "log_loss_std": 0.02730027136141215
+    }
+  ],
+  "heldout": [
+    {
+      "model": "Frequency",
+      "accuracy": 0.32746024924795875,
+      "macro_f1": 0.08222725801230171,
+      "top2_accuracy": 0.5552213149978513,
+      "log_loss": 1.6651652528162724
+    },
+    {
+      "model": "Markov-1",
+      "accuracy": 0.48517404383326174,
+      "macro_f1": 0.35936648859487214,
+      "top2_accuracy": 0.7567683712935109,
+      "log_loss": 1.150158117983904
+    },
+    {
+      "model": "Markov-2",
+      "accuracy": 0.49892565535023636,
+      "macro_f1": 0.3600259323799962,
+      "top2_accuracy": 0.7640739149119037,
+      "log_loss": 1.139582421140537
+    },
+    {
+      "model": "RF-basic",
+      "accuracy": 0.48517404383326174,
+      "macro_f1": 0.426537705675035,
+      "top2_accuracy": 0.7348517404383326,
+      "log_loss": 1.1445700804655965
+    },
+    {
+      "model": "RF-expanded-8",
+      "accuracy": 0.4937688010313709,
+      "macro_f1": 0.4190964200232839,
+      "top2_accuracy": 0.7675118177911474,
+      "log_loss": 1.0669357455516342
+    }
+  ],
+  "by_match": [
+    {
+      "match": "Anders_Antonsen_Viktor_Axelsen_HSBC_BWF_WORLD_TOUR_FINALS_2020_Finals",
+      "samples": 787,
+      "accuracy": 0.45235069885641677,
+      "macro_f1": 0.3629305627489586,
+      "top2_accuracy": 0.7382465057179162,
+      "log_loss": 1.1104057908518312
+    },
+    {
+      "match": "CHEN_Yu_Fei_PUSARLA_V._Sindhu_Thailand_Open_2022_SemiFinals",
+      "samples": 589,
+      "accuracy": 0.5178268251273345,
+      "macro_f1": 0.4336696366614991,
+      "top2_accuracy": 0.765704584040747,
+      "log_loss": 1.0423149586886828
+    },
+    {
+      "match": "Viktor_AXELSEN_Lakshya_SEN_YONEX_All_England_Open_2022_Finals",
+      "samples": 951,
+      "accuracy": 0.5131440588853838,
+      "macro_f1": 0.443580769421789,
+      "top2_accuracy": 0.7928496319663512,
+      "log_loss": 1.0462109482971895
+    }
+  ],
+  "confusion": [
+    [
+      486,
+      183,
+      2,
+      14,
+      0,
+      77
+    ],
+    [
+      162,
+      310,
+      0,
+      1,
+      0,
+      57
+    ],
+    [
+      1,
+      0,
+      80,
+      61,
+      69,
+      11
+    ],
+    [
+      2,
+      1,
+      90,
+      153,
+      116,
+      22
+    ],
+    [
+      0,
+      0,
+      79,
+      66,
+      78,
+      28
+    ],
+    [
+      59,
+      34,
+      9,
+      12,
+      22,
+      42
+    ]
+  ],
+  "perclass": {
+    "NET": {
+      "precision": 0.6845070422535211,
+      "recall": 0.6377952755905512,
+      "f1-score": 0.6603260869565217,
+      "support": 762.0
+    },
+    "LIFT": {
+      "precision": 0.5871212121212122,
+      "recall": 0.5849056603773585,
+      "f1-score": 0.5860113421550095,
+      "support": 530.0
+    },
+    "CLEAR": {
+      "precision": 0.3076923076923077,
+      "recall": 0.36036036036036034,
+      "f1-score": 0.33195020746887965,
+      "support": 222.0
+    },
+    "ATTACK": {
+      "precision": 0.498371335504886,
+      "recall": 0.3984375,
+      "f1-score": 0.44283646888567296,
+      "support": 384.0
+    },
+    "DROP": {
+      "precision": 0.2736842105263158,
+      "recall": 0.3107569721115538,
+      "f1-score": 0.291044776119403,
+      "support": 251.0
+    },
+    "DRIVE": {
+      "precision": 0.17721518987341772,
+      "recall": 0.23595505617977527,
+      "f1-score": 0.20240963855421687,
+      "support": 178.0
+    },
+    "accuracy": 0.4937688010313709,
+    "macro avg": {
+      "precision": 0.42143188299527673,
+      "recall": 0.42136847076993317,
+      "f1-score": 0.4190964200232839,
+      "support": 2327.0
+    },
+    "weighted avg": {
+      "precision": 0.51254401994094,
+      "recall": 0.4937688010313709,
+      "f1-score": 0.5013226446849313,
+      "support": 2327.0
+    }
+  },
+  "seconds": 23.13
+}

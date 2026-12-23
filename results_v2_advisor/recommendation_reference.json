@@ -1,0 +1,448 @@
+{
+  "source_status": "completed",
+  "config": {
+    "opponents": [
+      "Balanced",
+      "Attack",
+      "Control"
+    ],
+    "policies": [
+      "Markov",
+      "Balanced",
+      "Attack",
+      "Control",
+      "Adaptive"
+    ],
+    "games": 100,
+    "budget": 512,
+    "seed": 2026,
+    "service": "Alternate"
+  },
+  "result": [
+    {
+      "opponent": "Balanced",
+      "leader": "Adaptive",
+      "quality": "uncertain",
+      "common_n": 100,
+      "target": 100,
+      "ranked": [
+        {
+          "policy": "Adaptive",
+          "n": 100,
+          "wins": 75,
+          "win_rate": 0.75,
+          "ci": [
+            0.656955364519384,
+            0.8245478863771232
+          ],
+          "margin": 3.39,
+          "mean_search_ms": 2.871154714053976,
+          "vs_leader": null
+        },
+        {
+          "policy": "Attack",
+          "n": 100,
+          "wins": 64,
+          "win_rate": 0.64,
+          "ci": [
+            0.5423540245160874,
+            0.7272877959859567
+          ],
+          "margin": 2.4,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.11,
+            "ci": [
+              -0.23616367652045706,
+              0.45616367652045703
+            ],
+            "bootstrap": [
+              0.02,
+              0.2
+            ],
+            "positive": 17,
+            "negative": 6,
+            "ties": 77,
+            "p_adjusted": 0.3468966484069824
+          }
+        },
+        {
+          "policy": "Markov",
+          "n": 100,
+          "wins": 58,
+          "win_rate": 0.58,
+          "ci": [
+            0.4820648670304296,
+            0.6720161732564526
+          ],
+          "margin": 0.79,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.17,
+            "ci": [
+              -0.17616367652045703,
+              0.516163676520457
+            ],
+            "bootstrap": [
+              0.08,
+              0.27
+            ],
+            "positive": 22,
+            "negative": 5,
+            "ties": 73,
+            "p_adjusted": 0.015137195587158203
+          }
+        },
+        {
+          "policy": "Balanced",
+          "n": 100,
+          "wins": 45,
+          "win_rate": 0.45,
+          "ci": [
+            0.3561453797951198,
+            0.5475539700255787
+          ],
+          "margin": -0.38,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.3,
+            "ci": [
+              -0.04616367652045705,
+              0.646163676520457
+            ],
+            "bootstrap": [
+              0.2,
+              0.4
+            ],
+            "positive": 32,
+            "negative": 2,
+            "ties": 66,
+            "p_adjusted": 6.938353180885315e-07
+          }
+        },
+        {
+          "policy": "Control",
+          "n": 100,
+          "wins": 43,
+          "win_rate": 0.43,
+          "ci": [
+            0.33733298524110106,
+            0.5278461045078768
+          ],
+          "margin": -1.18,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.32,
+            "ci": [
+              -0.026163676520457035,
+              0.666163676520457
+            ],
+            "bootstrap": [
+              0.21975000000000003,
+              0.42
+            ],
+            "positive": 36,
+            "negative": 4,
+            "ties": 60,
+            "p_adjusted": 1.8570244719740003e-06
+          }
+        }
+      ],
+      "shortlist": [
+        "Adaptive",
+        "Attack"
+      ],
+      "comparisons": 10,
+      "excluded": 0
+    },
+    {
+      "opponent": "Attack",
+      "leader": "Attack",
+      "quality": "uncertain",
+      "common_n": 100,
+      "target": 100,
+      "ranked": [
+        {
+          "policy": "Attack",
+          "n": 100,
+          "wins": 49,
+          "win_rate": 0.49,
+          "ci": [
+            0.3942199893044113,
+            0.5865198806597283
+          ],
+          "margin": -0.15,
+          "mean_search_ms": null,
+          "vs_leader": null
+        },
+        {
+          "policy": "Adaptive",
+          "n": 100,
+          "wins": 48,
+          "win_rate": 0.48,
+          "ci": [
+            0.384645517580519,
+            0.5768342223477603
+          ],
+          "margin": -0.05,
+          "mean_search_ms": 2.67222306707782,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.01,
+            "ci": [
+              -0.33616367652045703,
+              0.35616367652045705
+            ],
+            "bootstrap": [
+              -0.09,
+              0.11
+            ],
+            "positive": 13,
+            "negative": 12,
+            "ties": 75,
+            "p_adjusted": 1.0
+          }
+        },
+        {
+          "policy": "Markov",
+          "n": 100,
+          "wins": 38,
+          "win_rate": 0.38,
+          "ci": [
+            0.29097599252478734,
+            0.47790244704488916
+          ],
+          "margin": -2.37,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.11,
+            "ci": [
+              -0.23616367652045706,
+              0.45616367652045703
+            ],
+            "bootstrap": [
+              -0.01,
+              0.23
+            ],
+            "positive": 25,
+            "negative": 14,
+            "ties": 61,
+            "p_adjusted": 1.0
+          }
+        },
+        {
+          "policy": "Balanced",
+          "n": 100,
+          "wins": 38,
+          "win_rate": 0.38,
+          "ci": [
+            0.29097599252478734,
+            0.47790244704488916
+          ],
+          "margin": -2.34,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.11,
+            "ci": [
+              -0.23616367652045706,
+              0.45616367652045703
+            ],
+            "bootstrap": [
+              0.0,
+              0.21
+            ],
+            "positive": 21,
+            "negative": 10,
+            "ties": 69,
+            "p_adjusted": 0.7075554598122835
+          }
+        },
+        {
+          "policy": "Control",
+          "n": 100,
+          "wins": 22,
+          "win_rate": 0.22,
+          "ci": [
+            0.150012823846054,
+            0.31070353514985793
+          ],
+          "margin": -3.86,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.27,
+            "ci": [
+              -0.07616367652045702,
+              0.616163676520457
+            ],
+            "bootstrap": [
+              0.14,
+              0.39
+            ],
+            "positive": 36,
+            "negative": 9,
+            "ties": 55,
+            "p_adjusted": 0.000657466324582856
+          }
+        }
+      ],
+      "shortlist": [
+        "Attack",
+        "Adaptive",
+        "Markov",
+        "Balanced"
+      ],
+      "comparisons": 10,
+      "excluded": 0
+    },
+    {
+      "opponent": "Control",
+      "leader": "Attack",
+      "quality": "uncertain",
+      "common_n": 100,
+      "target": 100,
+      "ranked": [
+        {
+          "policy": "Attack",
+          "n": 100,
+          "wins": 80,
+          "win_rate": 0.8,
+          "ci": [
+            0.7111708344068411,
+            0.8666330666689676
+          ],
+          "margin": 4.24,
+          "mean_search_ms": null,
+          "vs_leader": null
+        },
+        {
+          "policy": "Adaptive",
+          "n": 100,
+          "wins": 76,
+          "win_rate": 0.76,
+          "ci": [
+            0.6676766365018553,
+            0.8330867444305122
+          ],
+          "margin": 4.42,
+          "mean_search_ms": 2.8385503425439382,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.04,
+            "ci": [
+              -0.30616367652045706,
+              0.386163676520457
+            ],
+            "bootstrap": [
+              -0.05,
+              0.13
+            ],
+            "positive": 13,
+            "negative": 9,
+            "ties": 78,
+            "p_adjusted": 1.0
+          }
+        },
+        {
+          "policy": "Markov",
+          "n": 100,
+          "wins": 68,
+          "win_rate": 0.68,
+          "ci": [
+            0.5833738138954762,
+            0.7633085267500092
+          ],
+          "margin": 2.09,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.12,
+            "ci": [
+              -0.22616367652045705,
+              0.46616367652045704
+            ],
+            "bootstrap": [
+              0.02,
+              0.22
+            ],
+            "positive": 20,
+            "negative": 8,
+            "ties": 72,
+            "p_adjusted": 0.35698138177394867
+          }
+        },
+        {
+          "policy": "Balanced",
+          "n": 100,
+          "wins": 62,
+          "win_rate": 0.62,
+          "ci": [
+            0.5220975529551107,
+            0.7090240074752127
+          ],
+          "margin": 1.76,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.18,
+            "ci": [
+              -0.16616367652045705,
+              0.526163676520457
+            ],
+            "bootstrap": [
+              0.08,
+              0.28
+            ],
+            "positive": 24,
+            "negative": 6,
+            "ties": 70,
+            "p_adjusted": 0.01430906355381012
+          }
+        },
+        {
+          "policy": "Control",
+          "n": 100,
+          "wins": 47,
+          "win_rate": 0.47,
+          "ci": [
+            0.3751081795934127,
+            0.5671114302990063
+          ],
+          "margin": 0.09,
+          "mean_search_ms": null,
+          "vs_leader": {
+            "n": 100,
+            "delta": 0.33,
+            "ci": [
+              -0.016163676520457027,
+              0.6761636765204571
+            ],
+            "bootstrap": [
+              0.21,
+              0.44
+            ],
+            "positive": 38,
+            "negative": 5,
+            "ties": 57,
+            "p_adjusted": 2.4995097192004323e-06
+          }
+        }
+      ],
+      "shortlist": [
+        "Attack",
+        "Adaptive",
+        "Markov"
+      ],
+      "comparisons": 10,
+      "excluded": 0
+    }
+  ],
+  "min_pairs": 30,
+  "note": "同一对手的完全配对种子排名；双侧精确 McNemar 检验经 Bonferroni 校正全部策略对比较。95% Wilson 区间仅描述单策略。运行中、未全配对或不足30局不作稳定优势结论。"
+}

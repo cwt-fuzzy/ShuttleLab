@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use ShuttleLab, please cite the software and the upstream ShuttleSet22 dataset (see THIRD_PARTY_NOTICES.md)."
+title: "ShuttleLab: AI-driven badminton tactical decision and 3D simulation"
+authors:
+  - name: "ShuttleLab contributors"
+version: "2.0.0"
+license: MIT
+type: software
+keywords:
+  - badminton
+  - sports analytics
+  - random forest
+  - Markov model
+  - Bayesian inference
+  - Monte Carlo simulation

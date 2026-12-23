@@ -1,0 +1,425 @@
+{
+  "schema": "shuttlelab-advisor-v1",
+  "kernel_sha256": "016243233d92d2561a6641633ec56c9a48b30da75803c308fd15c19352a492ce",
+  "opponent": "Attack",
+  "strength": 1,
+  "budget": 512,
+  "seed": 2026,
+  "state": {
+    "id": 0,
+    "key": "START|SERVE|1|1",
+    "previous": "START",
+    "current": "SERVE",
+    "stroke": 1,
+    "phase": "1",
+    "hitter": 1,
+    "support": 565,
+    "source": "second",
+    "terminal": {
+      "continue": 0.9876106194690265,
+      "p1_win": 0.0017699115044247787,
+      "p2_win": 0.010619469026548672
+    }
+  },
+  "prediction": [
+    {
+      "technique": "NET",
+      "markov": 0.35663082437275984,
+      "rf": 0.22775754766350542,
+      "hybrid": 0.3115251775245209,
+      "predicted": 0.27013820469560784,
+      "supported": true
+    },
+    {
+      "technique": "LIFT",
+      "markov": 0.15949820788530467,
+      "rf": 0.16308006731635138,
+      "hybrid": 0.1607518586861711,
+      "predicted": 0.1045466505758099,
+      "supported": true
+    },
+    {
+      "technique": "CLEAR",
+      "markov": 0.10752688172043011,
+      "rf": 0.12046227769954794,
+      "hybrid": 0.1120542703131214,
+      "predicted": 0.09716755368345895,
+      "supported": true
+    },
+    {
+      "technique": "ATTACK",
+      "markov": 0.16129032258064516,
+      "rf": 0.13778512692919612,
+      "hybrid": 0.15306350410263805,
+      "predicted": 0.26545719695128545,
+      "supported": true
+    },
+    {
+      "technique": "DROP",
+      "markov": 0.12186379928315412,
+      "rf": 0.13987612009437994,
+      "hybrid": 0.12816811156708321,
+      "predicted": 0.11114062700512532,
+      "supported": true
+    },
+    {
+      "technique": "DRIVE",
+      "markov": 0.0931899641577061,
+      "rf": 0.21103886029701788,
+      "hybrid": 0.13443707780646527,
+      "predicted": 0.1515497670887125,
+      "supported": true
+    }
+  ],
+  "branch": {
+    "state": {
+      "id": 2,
+      "key": "SERVE|NET|2|2",
+      "previous": "SERVE",
+      "current": "NET",
+      "stroke": 2,
+      "phase": "2-3",
+      "hitter": 2,
+      "support": 199,
+      "source": "second",
+      "terminal": {
+        "continue": 0.9698492462311558,
+        "p1_win": 0.03015075376884422,
+        "p2_win": 0.0
+      }
+    },
+    "branch": "NET",
+    "branch_probability": 0.27013820469560784,
+    "conditional": true,
+    "can_plan": true
+  },
+  "weights": {
+    "NET": 1.0,
+    "LIFT": 0.75,
+    "CLEAR": 1.0,
+    "ATTACK": 2.0,
+    "DROP": 1.0,
+    "DRIVE": 1.3
+  },
+  "mix": 0.35,
+  "anchor": "Attack",
+  "decision": {
+    "candidate_win_probability": {
+      "Balanced": 0.4874736486048876,
+      "Attack": 0.48631329863300676,
+      "Control": 0.48152383969324786,
+      "NET focus": 0.4788200435223833,
+      "LIFT focus": 0.4935306313523147,
+      "CLEAR focus": 0.4874736486048876,
+      "ATTACK focus": 0.48786428905008744,
+      "DROP focus": 0.4874736486048876,
+      "DRIVE focus": 0.48989113152066965
+    },
+    "selected_strategy": "LIFT focus",
+    "conditional_on_continuation": true,
+    "rollout_continuation": "Attack",
+    "planning_budget_per_post_state": 512,
+    "post_states": 4,
+    "rollouts": 2048,
+    "capped_rollouts": 0,
+    "action_values": {
+      "NET": 0.45703125,
+      "LIFT": 0.505859375,
+      "ATTACK": 0.52734375,
+      "DRIVE": 0.513671875
+    },
+    "planning_ms": 3.0051390000380707,
+    "action_samples": {
+      "NET": {
+        "attempted": 512,
+        "resolved": 512,
+        "wins": 234
+      },
+      "LIFT": {
+        "attempted": 512,
+        "resolved": 512,
+        "wins": 259
+      },
+      "ATTACK": {
+        "attempted": 512,
+        "resolved": 512,
+        "wins": 270
+      },
+      "DRIVE": {
+        "attempted": 512,
+        "resolved": 512,
+        "wins": 263
+      }
+    }
+  },
+  "actions": [
+    {
+      "technique": "NET",
+      "attempted": 512,
+      "resolved": 512,
+      "wins": 234,
+      "estimate": 0.45703125,
+      "interval": [
+        0.4028901972620456,
+        0.512206814578972
+      ],
+      "exact": 0.48504073596933667,
+      "baseline": 0.4328375195599067,
+      "selected": 0.2663188567510554
+    },
+    {
+      "technique": "LIFT",
+      "attempted": 512,
+      "resolved": 512,
+      "wins": 259,
+      "estimate": 0.505859375,
+      "interval": [
+        0.45093375212621717,
+        0.5606439280772806
+      ],
+      "exact": 0.48354974538011475,
+      "baseline": 0.4015686391471909,
+      "selected": 0.6588788081864686
+    },
+    {
+      "technique": "ATTACK",
+      "attempted": 512,
+      "resolved": 512,
+      "wins": 270,
+      "estimate": 0.52734375,
+      "interval": [
+        0.47223688370911193,
+        0.5817922905738769
+      ],
+      "exact": 0.5552395952075648,
+      "baseline": 0.02156736056079339,
+      "selected": 0.006635047273083414
+    },
+    {
+      "technique": "DRIVE",
+      "attempted": 512,
+      "resolved": 512,
+      "wins": 263,
+      "estimate": 0.513671875,
+      "interval": [
+        0.45866874925773976,
+        0.5683458378837546
+      ],
+      "exact": 0.48611254035823653,
+      "baseline": 0.14402648073210889,
+      "selected": 0.06816728778939264
+    }
+  ],
+  "candidates": [
+    {
+      "strategy": "LIFT focus",
+      "score": 0.4935306313523147,
+      "interval": [
+        0.43880746858116626,
+        0.548409550073309
+      ],
+      "exact": 0.48459718861468715,
+      "delta_to_selected": 0.0,
+      "selected_advantage_interval": [
+        0.0,
+        0.0
+      ],
+      "distribution": {
+        "NET": 0.2663188567510554,
+        "LIFT": 0.6588788081864686,
+        "CLEAR": 0.0,
+        "ATTACK": 0.006635047273083414,
+        "DROP": 0.0,
+        "DRIVE": 0.06816728778939264
+      }
+    },
+    {
+      "strategy": "DRIVE focus",
+      "score": 0.48989113152066965,
+      "interval": [
+        0.43523242282008395,
+        0.5447932204485405
+      ],
+      "exact": 0.48520413266447765,
+      "delta_to_selected": 0.003639499831645021,
+      "selected_advantage_interval": [
+        -0.019743577243559768,
+        0.026934952629410633
+      ],
+      "distribution": {
+        "NET": 0.3605100912375921,
+        "LIFT": 0.44595501451077485,
+        "CLEAR": 0.0,
+        "ATTACK": 0.008981720359444879,
+        "DROP": 0.0,
+        "DRIVE": 0.1845531738921882
+      }
+    },
+    {
+      "strategy": "ATTACK focus",
+      "score": 0.4878642890500875,
+      "interval": [
+        0.4332358587912024,
+        0.5427848976170884
+      ],
+      "exact": 0.48579888680994715,
+      "delta_to_selected": 0.005666342302227179,
+      "selected_advantage_interval": [
+        -0.013289693790699428,
+        0.024485956036883902
+      ],
+      "distribution": {
+        "NET": 0.39326723293806926,
+        "LIFT": 0.4864759651233344,
+        "CLEAR": 0.0,
+        "ATTACK": 0.019595658477446178,
+        "DROP": 0.0,
+        "DRIVE": 0.10066114346115017
+      }
+    },
+    {
+      "strategy": "Balanced",
+      "score": 0.4874736486048876,
+      "interval": [
+        0.43284995236364215,
+        0.5423989281792064
+      ],
+      "exact": 0.48511178651549636,
+      "delta_to_selected": 0.006056982747427053,
+      "selected_advantage_interval": [
+        -0.012375626633481102,
+        0.024343764745107827
+      ],
+      "distribution": {
+        "NET": 0.3971585243402584,
+        "LIFT": 0.49128953610486137,
+        "CLEAR": 0.0,
+        "ATTACK": 0.00989477656991039,
+        "DROP": 0.0,
+        "DRIVE": 0.10165716298496995
+      }
+    },
+    {
+      "strategy": "CLEAR focus",
+      "score": 0.4874736486048876,
+      "interval": [
+        0.43284995236364215,
+        0.5423989281792064
+      ],
+      "exact": 0.48511178651549636,
+      "delta_to_selected": 0.006056982747427053,
+      "selected_advantage_interval": [
+        -0.012375626633481102,
+        0.024343764745107827
+      ],
+      "distribution": {
+        "NET": 0.3971585243402584,
+        "LIFT": 0.49128953610486137,
+        "CLEAR": 0.0,
+        "ATTACK": 0.00989477656991039,
+        "DROP": 0.0,
+        "DRIVE": 0.10165716298496995
+      }
+    },
+    {
+      "strategy": "DROP focus",
+      "score": 0.4874736486048876,
+      "interval": [
+        0.43284995236364215,
+        0.5423989281792064
+      ],
+      "exact": 0.48511178651549636,
+      "delta_to_selected": 0.006056982747427053,
+      "selected_advantage_interval": [
+        -0.012375626633481102,
+        0.024343764745107827
+      ],
+      "distribution": {
+        "NET": 0.3971585243402584,
+        "LIFT": 0.49128953610486137,
+        "CLEAR": 0.0,
+        "ATTACK": 0.00989477656991039,
+        "DROP": 0.0,
+        "DRIVE": 0.10165716298496995
+      }
+    },
+    {
+      "strategy": "Attack",
+      "score": 0.48631329863300676,
+      "interval": [
+        0.43171219574321723,
+        0.541243921339608
+      ],
+      "exact": 0.4861103732297552,
+      "delta_to_selected": 0.007217332719307912,
+      "selected_advantage_interval": [
+        -0.021063915185595958,
+        0.035324816757246025
+      ],
+      "distribution": {
+        "NET": 0.4328375195599067,
+        "LIFT": 0.4015686391471909,
+        "CLEAR": 0.0,
+        "ATTACK": 0.02156736056079339,
+        "DROP": 0.0,
+        "DRIVE": 0.14402648073210889
+      }
+    },
+    {
+      "strategy": "Control",
+      "score": 0.4815238396932479,
+      "interval": [
+        0.4269941754876406,
+        0.5364983343073234
+      ],
+      "exact": 0.48495771429723444,
+      "delta_to_selected": 0.012006791659066762,
+      "selected_advantage_interval": [
+        -0.0168292415406643,
+        0.040553750400175434
+      ],
+      "distribution": {
+        "NET": 0.5141953589920953,
+        "LIFT": 0.3975408808833607,
+        "CLEAR": 0.0,
+        "ATTACK": 0.006004979606730258,
+        "DROP": 0.0,
+        "DRIVE": 0.08225878051781374
+      }
+    },
+    {
+      "strategy": "NET focus",
+      "score": 0.4788200435223833,
+      "interval": [
+        0.4243335442979474,
+        0.5338164695137912
+      ],
+      "exact": 0.48509158957322046,
+      "delta_to_selected": 0.014710587829931399,
+      "selected_advantage_interval": [
+        -0.019114715379387942,
+        0.04818172022212455
+      ],
+      "distribution": {
+        "NET": 0.56852320967343,
+        "LIFT": 0.3516347841322082,
+        "CLEAR": 0.0,
+        "ATTACK": 0.007082071502646937,
+        "DROP": 0.0,
+        "DRIVE": 0.07275993469171489
+      }
+    }
+  ],
+  "selected": "LIFT focus",
+  "selected_score": 0.4935306313523147,
+  "anchor_score": 0.48631329863300676,
+  "gain": 0.007217332719307912,
+  "gain_interval": [
+    -0.021063915185595958,
+    0.035324816757246025
+  ],
+  "exact_regret": 0.0015131846150680528,
+  "exact_best": "Attack",
+  "supported_advantage": false,
+  "note": "条件于回合继续及选定对手动作，分层MC预测得分概率；后续P1固定进攻。候选策略共用样本，区间按动作级Bonferroni Wilson传播，系近似蒙特卡洛区间。Bellman值仅用于事后审计。"
+}

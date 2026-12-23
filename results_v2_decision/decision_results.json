@@ -1,0 +1,2708 @@
+{
+  "protocol": {
+    "schema": "shuttlelab-decision-v1",
+    "quick": false,
+    "blend": 0.35,
+    "anchor": "Attack",
+    "planning_seed": 4101,
+    "planning_budget": 2048,
+    "evaluation_seeds": [
+      7301,
+      7302,
+      7303,
+      7304,
+      7305
+    ],
+    "rallies_per_seed": 20000,
+    "games_per_seed": 400,
+    "score_rule": "21 points, win by 2, cap 30",
+    "kernel_sha256": "016243233d92d2561a6641633ec56c9a48b30da75803c308fd15c19352a492ce",
+    "kernel_training_rallies": 565,
+    "kernel_training_matches": 8,
+    "heldout_matches_not_reused_for_planning": 3,
+    "opponent_styles": [
+      "Balanced",
+      "Attack",
+      "Control"
+    ],
+    "candidates": [
+      "Balanced",
+      "Attack",
+      "Control",
+      "NET focus",
+      "LIFT focus",
+      "CLEAR focus",
+      "ATTACK focus",
+      "DROP focus",
+      "DRIVE focus"
+    ],
+    "note": "Model-conditional interventions only; point win probabilities are not real-world causal estimates."
+  },
+  "states": 360,
+  "decision_states": 180,
+  "plans": {
+    "Balanced": {
+      "opponent": "Balanced",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.27833454400024493,
+      "mc_mae": 0.004763099904239043,
+      "mean_selection_regret": 0.00036401575249256417,
+      "choice_counts": {
+        "Balanced": 0,
+        "Attack": 67,
+        "Control": 0,
+        "NET focus": 23,
+        "LIFT focus": 32,
+        "CLEAR focus": 1,
+        "ATTACK focus": 41,
+        "DROP focus": 1,
+        "DRIVE focus": 15
+      }
+    },
+    "Attack": {
+      "opponent": "Attack",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.22539904299992486,
+      "mc_mae": 0.007291946600582906,
+      "mean_selection_regret": 0.00040334356469464826,
+      "choice_counts": {
+        "Balanced": 0,
+        "Attack": 72,
+        "Control": 0,
+        "NET focus": 8,
+        "LIFT focus": 35,
+        "CLEAR focus": 0,
+        "ATTACK focus": 47,
+        "DROP focus": 0,
+        "DRIVE focus": 18
+      }
+    },
+    "Control": {
+      "opponent": "Control",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.2187391550000939,
+      "mc_mae": 0.005673688844012691,
+      "mean_selection_regret": 0.00017300856391641212,
+      "choice_counts": {
+        "Balanced": 0,
+        "Attack": 58,
+        "Control": 0,
+        "NET focus": 25,
+        "LIFT focus": 34,
+        "CLEAR focus": 1,
+        "ATTACK focus": 49,
+        "DROP focus": 0,
+        "DRIVE focus": 13
+      }
+    }
+  },
+  "summary": [
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "rally_mean": 0.50108,
+      "rally_sd": 0.0009087078738516339,
+      "game_mean": 0.48949999999999994,
+      "game_sd": 0.027006943551612764,
+      "mean_length": 11.06749,
+      "exact_rally": 0.5011582202133911,
+      "exact_p1_serve": 0.4957288734800652,
+      "exact_p2_serve": 0.5065875669467169
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "rally_mean": 0.50048,
+      "rally_sd": 0.005413478548955377,
+      "game_mean": 0.5029999999999999,
+      "game_sd": 0.013393095235978876,
+      "mean_length": 11.07401,
+      "exact_rally": 0.49999999999353395,
+      "exact_p1_serve": 0.4943056362496961,
+      "exact_p2_serve": 0.5056943637373719
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "rally_mean": 0.53254,
+      "rally_sd": 0.004156982078383311,
+      "game_mean": 0.6615,
+      "game_sd": 0.031204967553259834,
+      "mean_length": 10.43828,
+      "exact_rally": 0.531865176901414,
+      "exact_p1_serve": 0.5268873867315077,
+      "exact_p2_serve": 0.5368429670713203
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "rally_mean": 0.48306999999999994,
+      "rally_sd": 0.0028562650437240545,
+      "game_mean": 0.396,
+      "game_sd": 0.023624669309854893,
+      "mean_length": 11.54321,
+      "exact_rally": 0.48080754172344764,
+      "exact_p1_serve": 0.47642665783177535,
+      "exact_p2_serve": 0.48518842561512
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "rally_mean": 0.53084,
+      "rally_sd": 0.0028185545941137773,
+      "game_mean": 0.6925000000000001,
+      "game_sd": 0.026339134382131826,
+      "mean_length": 10.564910000000001,
+      "exact_rally": 0.5339292971142957,
+      "exact_p1_serve": 0.5286347043609038,
+      "exact_p2_serve": 0.5392238898676878
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "rally_mean": 0.46936999999999995,
+      "rally_sd": 0.0030338918899657625,
+      "game_mean": 0.3355,
+      "game_sd": 0.00990580637807947,
+      "mean_length": 10.38495,
+      "exact_rally": 0.46870857070425,
+      "exact_p1_serve": 0.46419747875139117,
+      "exact_p2_serve": 0.4732196626571088
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "rally_mean": 0.46598999999999996,
+      "rally_sd": 0.004309640356224635,
+      "game_mean": 0.3295,
+      "game_sd": 0.019397164741270827,
+      "mean_length": 10.44771,
+      "exact_rally": 0.46813482308744314,
+      "exact_p1_serve": 0.4631570329176276,
+      "exact_p2_serve": 0.4731126132572586
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "rally_mean": 0.49971,
+      "rally_sd": 0.0032037868218719,
+      "game_mean": 0.48550000000000004,
+      "game_sd": 0.031394665151901216,
+      "mean_length": 9.944189999999999,
+      "exact_rally": 0.4999999999945005,
+      "exact_p1_serve": 0.49580439873115945,
+      "exact_p2_serve": 0.5041956012578416
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "rally_mean": 0.45192,
+      "rally_sd": 0.0036429040613225106,
+      "game_mean": 0.2545,
+      "game_sd": 0.016714514650446793,
+      "mean_length": 10.677310000000002,
+      "exact_rally": 0.45176860606660363,
+      "exact_p1_serve": 0.44849214445017493,
+      "exact_p2_serve": 0.4550450676830323
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "rally_mean": 0.49961,
+      "rally_sd": 0.0027428087793355395,
+      "game_mean": 0.5075,
+      "game_sd": 0.021433035249352812,
+      "mean_length": 10.02809,
+      "exact_rally": 0.5023979142345627,
+      "exact_p1_serve": 0.49878301513570117,
+      "exact_p2_serve": 0.5060128133334243
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "rally_mean": 0.52003,
+      "rally_sd": 0.0034151500699091154,
+      "game_mean": 0.6090000000000001,
+      "game_sd": 0.014853450777512954,
+      "mean_length": 11.540970000000002,
+      "exact_rally": 0.5199541871403136,
+      "exact_p1_serve": 0.5157119178719906,
+      "exact_p2_serve": 0.5241964564086367
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "rally_mean": 0.51898,
+      "rally_sd": 0.002963233031673344,
+      "game_mean": 0.598,
+      "game_sd": 0.027465887933944545,
+      "mean_length": 11.53643,
+      "exact_rally": 0.5191924582639815,
+      "exact_p1_serve": 0.5148115743723176,
+      "exact_p2_serve": 0.5235733421556454
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "rally_mean": 0.54506,
+      "rally_sd": 0.002495345667437659,
+      "game_mean": 0.7540000000000001,
+      "game_sd": 0.03008321791298263,
+      "mean_length": 10.71005,
+      "exact_rally": 0.5482313939216445,
+      "exact_p1_serve": 0.5449549323053068,
+      "exact_p2_serve": 0.5515078555379823
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "rally_mean": 0.50026,
+      "rally_sd": 0.0041830610801182515,
+      "game_mean": 0.485,
+      "game_sd": 0.02113941815660969,
+      "mean_length": 12.029509999999998,
+      "exact_rally": 0.49999999999347566,
+      "exact_p1_serve": 0.49629618045288865,
+      "exact_p2_serve": 0.5037038195340627
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "rally_mean": 0.5543600000000001,
+      "rally_sd": 0.0017027184147709541,
+      "game_mean": 0.751,
+      "game_sd": 0.02559296778413944,
+      "mean_length": 10.8356,
+      "exact_rally": 0.5533318507184917,
+      "exact_p1_serve": 0.5483245279918606,
+      "exact_p2_serve": 0.5583391734451227
+    }
+  ],
+  "repeats": [
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.50095,
+      "game_win": 0.4625,
+      "mean_length": 11.032,
+      "p1_serve_win": 0.4934,
+      "p2_serve_p1_win": 0.5085,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4999,
+      "game_win": 0.485,
+      "mean_length": 11.09725,
+      "p1_serve_win": 0.4879,
+      "p2_serve_p1_win": 0.5119,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5008,
+      "game_win": 0.5175,
+      "mean_length": 11.00175,
+      "p1_serve_win": 0.4996,
+      "p2_serve_p1_win": 0.502,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.50135,
+      "game_win": 0.5175,
+      "mean_length": 11.1099,
+      "p1_serve_win": 0.4988,
+      "p2_serve_p1_win": 0.5039,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Markov",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5024,
+      "game_win": 0.465,
+      "mean_length": 11.09655,
+      "p1_serve_win": 0.4998,
+      "p2_serve_p1_win": 0.505,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4927,
+      "game_win": 0.495,
+      "mean_length": 11.0212,
+      "p1_serve_win": 0.4827,
+      "p2_serve_p1_win": 0.5027,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5007,
+      "game_win": 0.52,
+      "mean_length": 11.11735,
+      "p1_serve_win": 0.5,
+      "p2_serve_p1_win": 0.5014,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4995,
+      "game_win": 0.5075,
+      "mean_length": 11.05045,
+      "p1_serve_win": 0.4945,
+      "p2_serve_p1_win": 0.5045,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.50785,
+      "game_win": 0.5075,
+      "mean_length": 11.2029,
+      "p1_serve_win": 0.5047,
+      "p2_serve_p1_win": 0.511,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Balanced",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.50165,
+      "game_win": 0.485,
+      "mean_length": 10.97815,
+      "p1_serve_win": 0.4954,
+      "p2_serve_p1_win": 0.5079,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.52715,
+      "game_win": 0.6875,
+      "mean_length": 10.42,
+      "p1_serve_win": 0.5189,
+      "p2_serve_p1_win": 0.5354,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.53825,
+      "game_win": 0.635,
+      "mean_length": 10.47965,
+      "p1_serve_win": 0.5277,
+      "p2_serve_p1_win": 0.5488,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.53295,
+      "game_win": 0.63,
+      "mean_length": 10.4035,
+      "p1_serve_win": 0.5266,
+      "p2_serve_p1_win": 0.5393,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.53405,
+      "game_win": 0.7,
+      "mean_length": 10.5311,
+      "p1_serve_win": 0.5273,
+      "p2_serve_p1_win": 0.5408,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Attack",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5303,
+      "game_win": 0.655,
+      "mean_length": 10.35715,
+      "p1_serve_win": 0.5246,
+      "p2_serve_p1_win": 0.536,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.47965,
+      "game_win": 0.375,
+      "mean_length": 11.4776,
+      "p1_serve_win": 0.4741,
+      "p2_serve_p1_win": 0.4852,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.48645,
+      "game_win": 0.38,
+      "mean_length": 11.53115,
+      "p1_serve_win": 0.4875,
+      "p2_serve_p1_win": 0.4854,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.48535,
+      "game_win": 0.4275,
+      "mean_length": 11.56995,
+      "p1_serve_win": 0.4878,
+      "p2_serve_p1_win": 0.4829,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4829,
+      "game_win": 0.3825,
+      "mean_length": 11.62465,
+      "p1_serve_win": 0.4763,
+      "p2_serve_p1_win": 0.4895,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Control",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.481,
+      "game_win": 0.415,
+      "mean_length": 11.5127,
+      "p1_serve_win": 0.475,
+      "p2_serve_p1_win": 0.487,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.52705,
+      "game_win": 0.72,
+      "mean_length": 10.565,
+      "p1_serve_win": 0.5197,
+      "p2_serve_p1_win": 0.5344,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5335,
+      "game_win": 0.675,
+      "mean_length": 10.5996,
+      "p1_serve_win": 0.5298,
+      "p2_serve_p1_win": 0.5372,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5294,
+      "game_win": 0.7225,
+      "mean_length": 10.51095,
+      "p1_serve_win": 0.5238,
+      "p2_serve_p1_win": 0.535,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5337,
+      "game_win": 0.675,
+      "mean_length": 10.61715,
+      "p1_serve_win": 0.5379,
+      "p2_serve_p1_win": 0.5295,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Balanced",
+      "policy": "Adaptive",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.53055,
+      "game_win": 0.67,
+      "mean_length": 10.53185,
+      "p1_serve_win": 0.5229,
+      "p2_serve_p1_win": 0.5382,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4683,
+      "game_win": 0.3375,
+      "mean_length": 10.3529,
+      "p1_serve_win": 0.4652,
+      "p2_serve_p1_win": 0.4714,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.46705,
+      "game_win": 0.345,
+      "mean_length": 10.4172,
+      "p1_serve_win": 0.4614,
+      "p2_serve_p1_win": 0.4727,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4684,
+      "game_win": 0.32,
+      "mean_length": 10.386,
+      "p1_serve_win": 0.46,
+      "p2_serve_p1_win": 0.4768,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4684,
+      "game_win": 0.3425,
+      "mean_length": 10.4105,
+      "p1_serve_win": 0.467,
+      "p2_serve_p1_win": 0.4698,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Markov",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4747,
+      "game_win": 0.3325,
+      "mean_length": 10.35815,
+      "p1_serve_win": 0.4742,
+      "p2_serve_p1_win": 0.4752,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.45915,
+      "game_win": 0.34,
+      "mean_length": 10.46765,
+      "p1_serve_win": 0.4545,
+      "p2_serve_p1_win": 0.4638,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.47005,
+      "game_win": 0.3475,
+      "mean_length": 10.4576,
+      "p1_serve_win": 0.4649,
+      "p2_serve_p1_win": 0.4752,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.46455,
+      "game_win": 0.32,
+      "mean_length": 10.36795,
+      "p1_serve_win": 0.4562,
+      "p2_serve_p1_win": 0.4729,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.46795,
+      "game_win": 0.34,
+      "mean_length": 10.49065,
+      "p1_serve_win": 0.4643,
+      "p2_serve_p1_win": 0.4716,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Balanced",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.46825,
+      "game_win": 0.3,
+      "mean_length": 10.4547,
+      "p1_serve_win": 0.4633,
+      "p2_serve_p1_win": 0.4732,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.50365,
+      "game_win": 0.53,
+      "mean_length": 9.9104,
+      "p1_serve_win": 0.4954,
+      "p2_serve_p1_win": 0.5119,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5014,
+      "game_win": 0.505,
+      "mean_length": 9.99515,
+      "p1_serve_win": 0.4955,
+      "p2_serve_p1_win": 0.5073,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.49735,
+      "game_win": 0.4525,
+      "mean_length": 10.0252,
+      "p1_serve_win": 0.4977,
+      "p2_serve_p1_win": 0.497,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5005,
+      "game_win": 0.4675,
+      "mean_length": 9.98095,
+      "p1_serve_win": 0.5013,
+      "p2_serve_p1_win": 0.4997,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Attack",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.49565,
+      "game_win": 0.4725,
+      "mean_length": 9.80925,
+      "p1_serve_win": 0.4849,
+      "p2_serve_p1_win": 0.5064,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.45065,
+      "game_win": 0.2425,
+      "mean_length": 10.64075,
+      "p1_serve_win": 0.4461,
+      "p2_serve_p1_win": 0.4552,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4471,
+      "game_win": 0.235,
+      "mean_length": 10.71615,
+      "p1_serve_win": 0.445,
+      "p2_serve_p1_win": 0.4492,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.45545,
+      "game_win": 0.2675,
+      "mean_length": 10.67285,
+      "p1_serve_win": 0.4488,
+      "p2_serve_p1_win": 0.4621,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4507,
+      "game_win": 0.275,
+      "mean_length": 10.6718,
+      "p1_serve_win": 0.4508,
+      "p2_serve_p1_win": 0.4506,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Control",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4557,
+      "game_win": 0.2525,
+      "mean_length": 10.685,
+      "p1_serve_win": 0.4507,
+      "p2_serve_p1_win": 0.4607,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5027,
+      "game_win": 0.5075,
+      "mean_length": 9.96585,
+      "p1_serve_win": 0.497,
+      "p2_serve_p1_win": 0.5084,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.49975,
+      "game_win": 0.485,
+      "mean_length": 10.0874,
+      "p1_serve_win": 0.4943,
+      "p2_serve_p1_win": 0.5052,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.497,
+      "game_win": 0.4875,
+      "mean_length": 9.9864,
+      "p1_serve_win": 0.4923,
+      "p2_serve_p1_win": 0.5017,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4967,
+      "game_win": 0.525,
+      "mean_length": 10.0457,
+      "p1_serve_win": 0.4897,
+      "p2_serve_p1_win": 0.5037,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Attack",
+      "policy": "Adaptive",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5019,
+      "game_win": 0.5325,
+      "mean_length": 10.0551,
+      "p1_serve_win": 0.4949,
+      "p2_serve_p1_win": 0.5089,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5175,
+      "game_win": 0.615,
+      "mean_length": 11.4799,
+      "p1_serve_win": 0.5135,
+      "p2_serve_p1_win": 0.5215,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.52225,
+      "game_win": 0.5875,
+      "mean_length": 11.58275,
+      "p1_serve_win": 0.5153,
+      "p2_serve_p1_win": 0.5292,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5238,
+      "game_win": 0.6225,
+      "mean_length": 11.5184,
+      "p1_serve_win": 0.5214,
+      "p2_serve_p1_win": 0.5262,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.52105,
+      "game_win": 0.62,
+      "mean_length": 11.5953,
+      "p1_serve_win": 0.5211,
+      "p2_serve_p1_win": 0.521,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Markov",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.51555,
+      "game_win": 0.6,
+      "mean_length": 11.5285,
+      "p1_serve_win": 0.5102,
+      "p2_serve_p1_win": 0.5209,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5174,
+      "game_win": 0.645,
+      "mean_length": 11.52465,
+      "p1_serve_win": 0.5114,
+      "p2_serve_p1_win": 0.5234,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5222,
+      "game_win": 0.59,
+      "mean_length": 11.51785,
+      "p1_serve_win": 0.5155,
+      "p2_serve_p1_win": 0.5289,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5222,
+      "game_win": 0.5925,
+      "mean_length": 11.5145,
+      "p1_serve_win": 0.5147,
+      "p2_serve_p1_win": 0.5297,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.51635,
+      "game_win": 0.5725,
+      "mean_length": 11.6604,
+      "p1_serve_win": 0.5182,
+      "p2_serve_p1_win": 0.5145,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Balanced",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.51675,
+      "game_win": 0.59,
+      "mean_length": 11.46475,
+      "p1_serve_win": 0.5137,
+      "p2_serve_p1_win": 0.5198,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.54535,
+      "game_win": 0.7875,
+      "mean_length": 10.6902,
+      "p1_serve_win": 0.5391,
+      "p2_serve_p1_win": 0.5516,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.541,
+      "game_win": 0.7425,
+      "mean_length": 10.69785,
+      "p1_serve_win": 0.5341,
+      "p2_serve_p1_win": 0.5479,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5448,
+      "game_win": 0.7275,
+      "mean_length": 10.6476,
+      "p1_serve_win": 0.5407,
+      "p2_serve_p1_win": 0.5489,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.54735,
+      "game_win": 0.7275,
+      "mean_length": 10.7964,
+      "p1_serve_win": 0.5452,
+      "p2_serve_p1_win": 0.5495,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Attack",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5468,
+      "game_win": 0.785,
+      "mean_length": 10.7182,
+      "p1_serve_win": 0.5403,
+      "p2_serve_p1_win": 0.5533,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4948,
+      "game_win": 0.495,
+      "mean_length": 11.9875,
+      "p1_serve_win": 0.4933,
+      "p2_serve_p1_win": 0.4963,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5036,
+      "game_win": 0.5175,
+      "mean_length": 12.048,
+      "p1_serve_win": 0.4991,
+      "p2_serve_p1_win": 0.5081,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.505,
+      "game_win": 0.4675,
+      "mean_length": 12.02375,
+      "p1_serve_win": 0.5083,
+      "p2_serve_p1_win": 0.5017,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5002,
+      "game_win": 0.475,
+      "mean_length": 12.11695,
+      "p1_serve_win": 0.4964,
+      "p2_serve_p1_win": 0.504,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Control",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.4977,
+      "game_win": 0.47,
+      "mean_length": 11.97135,
+      "p1_serve_win": 0.4929,
+      "p2_serve_p1_win": 0.5025,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 7301,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5526,
+      "game_win": 0.7575,
+      "mean_length": 10.84925,
+      "p1_serve_win": 0.5439,
+      "p2_serve_p1_win": 0.5613,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 7302,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.55495,
+      "game_win": 0.7175,
+      "mean_length": 10.9122,
+      "p1_serve_win": 0.5469,
+      "p2_serve_p1_win": 0.563,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 7303,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.5534,
+      "game_win": 0.7325,
+      "mean_length": 10.7739,
+      "p1_serve_win": 0.5461,
+      "p2_serve_p1_win": 0.5607,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 7304,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.55385,
+      "game_win": 0.7675,
+      "mean_length": 10.8593,
+      "p1_serve_win": 0.5458,
+      "p2_serve_p1_win": 0.5619,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    },
+    {
+      "opponent": "Control",
+      "policy": "Adaptive",
+      "seed": 7305,
+      "rallies": 20000,
+      "games": 400,
+      "rally_win": 0.557,
+      "game_win": 0.78,
+      "mean_length": 10.78335,
+      "p1_serve_win": 0.5543,
+      "p2_serve_p1_win": 0.5597,
+      "capped_rally_attempts": 0,
+      "capped_game_attempts": 0
+    }
+  ],
+  "sensitivity": [
+    {
+      "opponent": "Balanced",
+      "budget": 128,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.02158736899991709,
+      "mc_mae": 0.021711118467334197,
+      "mean_selection_regret": 0.00198119632163228,
+      "exact_adaptive_rally": 0.5277619467531234
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 128,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.018167298000207666,
+      "mc_mae": 0.0242270496840822,
+      "mean_selection_regret": 0.0022526692118341593,
+      "exact_adaptive_rally": 0.5282437857585316
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 128,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.018750211000224226,
+      "mc_mae": 0.018636492174041373,
+      "mean_selection_regret": 0.001365556738230363,
+      "exact_adaptive_rally": 0.5292597931217315
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 512,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.0864347629999429,
+      "mc_mae": 0.012815737085535768,
+      "mean_selection_regret": 0.0006387236260261362,
+      "exact_adaptive_rally": 0.5308286348993716
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 512,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.0588401950003572,
+      "mc_mae": 0.010121559373911997,
+      "mean_selection_regret": 0.0005420558328125429,
+      "exact_adaptive_rally": 0.5333335245645358
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 512,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05915463200017257,
+      "mc_mae": 0.008833637106491092,
+      "mean_selection_regret": 0.000709130724705756,
+      "exact_adaptive_rally": 0.534576719838366
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.27833454400024493,
+      "mc_mae": 0.004763099904239043,
+      "mean_selection_regret": 0.00036401575249256417,
+      "exact_adaptive_rally": 0.5339292971142957
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 2048,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.23453509599994504,
+      "mc_mae": 0.005145070577213872,
+      "mean_selection_regret": 0.0003184481926485732,
+      "exact_adaptive_rally": 0.5351597243490627
+    },
+    {
+      "opponent": "Balanced",
+      "budget": 2048,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.239485249000154,
+      "mc_mae": 0.0060191122520254735,
+      "mean_selection_regret": 0.0001872622087207374,
+      "exact_adaptive_rally": 0.5354971545582435
+    },
+    {
+      "opponent": "Attack",
+      "budget": 128,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.01684258100021907,
+      "mc_mae": 0.02557389939566647,
+      "mean_selection_regret": 0.003398540278066976,
+      "exact_adaptive_rally": 0.48660839974451464
+    },
+    {
+      "opponent": "Attack",
+      "budget": 128,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.01937965399974928,
+      "mc_mae": 0.02916042663421242,
+      "mean_selection_regret": 0.0028889335980162066,
+      "exact_adaptive_rally": 0.49535671976394363
+    },
+    {
+      "opponent": "Attack",
+      "budget": 128,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.01870532299972183,
+      "mc_mae": 0.02306782518702021,
+      "mean_selection_regret": 0.0021404392693427543,
+      "exact_adaptive_rally": 0.4984751564651516
+    },
+    {
+      "opponent": "Attack",
+      "budget": 512,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05465849199981676,
+      "mc_mae": 0.010679918838386347,
+      "mean_selection_regret": 0.0004917190153382526,
+      "exact_adaptive_rally": 0.5011212012367379
+    },
+    {
+      "opponent": "Attack",
+      "budget": 512,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05222605700009808,
+      "mc_mae": 0.010512921868467114,
+      "mean_selection_regret": 0.0003959391366742134,
+      "exact_adaptive_rally": 0.5020422239593202
+    },
+    {
+      "opponent": "Attack",
+      "budget": 512,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05505155699984243,
+      "mc_mae": 0.012201228087467472,
+      "mean_selection_regret": 0.0004531238573044287,
+      "exact_adaptive_rally": 0.5032905893776057
+    },
+    {
+      "opponent": "Attack",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.22539904299992486,
+      "mc_mae": 0.007291946600582906,
+      "mean_selection_regret": 0.00040334356469464826,
+      "exact_adaptive_rally": 0.5023979142345627
+    },
+    {
+      "opponent": "Attack",
+      "budget": 2048,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.20423048900011054,
+      "mc_mae": 0.005619183213883542,
+      "mean_selection_regret": 7.942909375799612e-05,
+      "exact_adaptive_rally": 0.5040358184515632
+    },
+    {
+      "opponent": "Attack",
+      "budget": 2048,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.21191989700037084,
+      "mc_mae": 0.006085280831692458,
+      "mean_selection_regret": 0.00021714148952236927,
+      "exact_adaptive_rally": 0.5036790139991227
+    },
+    {
+      "opponent": "Control",
+      "budget": 128,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.02499391299988929,
+      "mc_mae": 0.021460507065748025,
+      "mean_selection_regret": 0.0023115037366748725,
+      "exact_adaptive_rally": 0.5460310604011521
+    },
+    {
+      "opponent": "Control",
+      "budget": 128,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.018375152999851707,
+      "mc_mae": 0.0239764960275202,
+      "mean_selection_regret": 0.002993701455096217,
+      "exact_adaptive_rally": 0.543515829087471
+    },
+    {
+      "opponent": "Control",
+      "budget": 128,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 22912,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.018095648999860714,
+      "mc_mae": 0.02445556366460076,
+      "mean_selection_regret": 0.0021721727964893714,
+      "exact_adaptive_rally": 0.5458014173774717
+    },
+    {
+      "opponent": "Control",
+      "budget": 512,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.057229465000091295,
+      "mc_mae": 0.01202098034088874,
+      "mean_selection_regret": 0.0004921391354765424,
+      "exact_adaptive_rally": 0.5526643245406702
+    },
+    {
+      "opponent": "Control",
+      "budget": 512,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05564638699979696,
+      "mc_mae": 0.0126379137962926,
+      "mean_selection_regret": 0.0008567113018134559,
+      "exact_adaptive_rally": 0.549921525458474
+    },
+    {
+      "opponent": "Control",
+      "budget": 512,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 91648,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.05765488999986701,
+      "mc_mae": 0.011675512562558261,
+      "mean_selection_regret": 0.0009386603721180855,
+      "exact_adaptive_rally": 0.5517716601432985
+    },
+    {
+      "opponent": "Control",
+      "budget": 2048,
+      "seed": 4101,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.2187391550000939,
+      "mc_mae": 0.005673688844012691,
+      "mean_selection_regret": 0.00017300856391641212,
+      "exact_adaptive_rally": 0.5533318507184917
+    },
+    {
+      "opponent": "Control",
+      "budget": 2048,
+      "seed": 4102,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.21724427100025423,
+      "mc_mae": 0.005770388558527562,
+      "mean_selection_regret": 0.00016683764754261206,
+      "exact_adaptive_rally": 0.5532495209229493
+    },
+    {
+      "opponent": "Control",
+      "budget": 2048,
+      "seed": 4103,
+      "post_states": 179,
+      "rollouts": 366592,
+      "capped_rollouts": 0,
+      "planning_seconds": 0.2732955870001206,
+      "mc_mae": 0.0045762334511739245,
+      "mean_selection_regret": 0.00040629205092714037,
+      "exact_adaptive_rally": 0.5503844729123687
+    }
+  ],
+  "usage": [
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "Attack",
+      "count_used": 38424
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "NET focus",
+      "count_used": 8021
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "LIFT focus",
+      "count_used": 10441
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "CLEAR focus",
+      "count_used": 1048
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "ATTACK focus",
+      "count_used": 22841
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "DROP focus",
+      "count_used": 9864
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7301,
+      "candidate": "DRIVE focus",
+      "count_used": 5413
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "Attack",
+      "count_used": 38517
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "NET focus",
+      "count_used": 7939
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "LIFT focus",
+      "count_used": 10523
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "CLEAR focus",
+      "count_used": 1059
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "ATTACK focus",
+      "count_used": 23095
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "DROP focus",
+      "count_used": 9863
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7302,
+      "candidate": "DRIVE focus",
+      "count_used": 5368
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "Attack",
+      "count_used": 38239
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "NET focus",
+      "count_used": 8052
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "LIFT focus",
+      "count_used": 10361
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "CLEAR focus",
+      "count_used": 1047
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "ATTACK focus",
+      "count_used": 22450
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "DROP focus",
+      "count_used": 9885
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7303,
+      "candidate": "DRIVE focus",
+      "count_used": 5504
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "Attack",
+      "count_used": 38616
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "NET focus",
+      "count_used": 8046
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "LIFT focus",
+      "count_used": 10560
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "CLEAR focus",
+      "count_used": 1047
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "ATTACK focus",
+      "count_used": 23002
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "DROP focus",
+      "count_used": 9891
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7304,
+      "candidate": "DRIVE focus",
+      "count_used": 5387
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "Attack",
+      "count_used": 38147
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "NET focus",
+      "count_used": 7988
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "LIFT focus",
+      "count_used": 10348
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "CLEAR focus",
+      "count_used": 1082
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "ATTACK focus",
+      "count_used": 22887
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "DROP focus",
+      "count_used": 9861
+    },
+    {
+      "opponent": "Balanced",
+      "seed": 7305,
+      "candidate": "DRIVE focus",
+      "count_used": 5421
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "Attack",
+      "count_used": 35118
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "NET focus",
+      "count_used": 6486
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "LIFT focus",
+      "count_used": 7915
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "CLEAR focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "ATTACK focus",
+      "count_used": 31711
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7301,
+      "candidate": "DRIVE focus",
+      "count_used": 8409
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "Attack",
+      "count_used": 35746
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "NET focus",
+      "count_used": 6579
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "LIFT focus",
+      "count_used": 7698
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "CLEAR focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "ATTACK focus",
+      "count_used": 31985
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7302,
+      "candidate": "DRIVE focus",
+      "count_used": 8860
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "Attack",
+      "count_used": 35169
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "NET focus",
+      "count_used": 6601
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "LIFT focus",
+      "count_used": 7680
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "CLEAR focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "ATTACK focus",
+      "count_used": 31777
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7303,
+      "candidate": "DRIVE focus",
+      "count_used": 8647
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "Attack",
+      "count_used": 35558
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "NET focus",
+      "count_used": 6554
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "LIFT focus",
+      "count_used": 7748
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "CLEAR focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "ATTACK focus",
+      "count_used": 31740
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7304,
+      "candidate": "DRIVE focus",
+      "count_used": 8834
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "Attack",
+      "count_used": 35681
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "NET focus",
+      "count_used": 6558
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "LIFT focus",
+      "count_used": 7761
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "CLEAR focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "ATTACK focus",
+      "count_used": 31797
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Attack",
+      "seed": 7305,
+      "candidate": "DRIVE focus",
+      "count_used": 8674
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "Attack",
+      "count_used": 34361
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "NET focus",
+      "count_used": 11948
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "LIFT focus",
+      "count_used": 23539
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "CLEAR focus",
+      "count_used": 1103
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "ATTACK focus",
+      "count_used": 24748
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7301,
+      "candidate": "DRIVE focus",
+      "count_used": 3277
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "Attack",
+      "count_used": 34615
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "NET focus",
+      "count_used": 12158
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "LIFT focus",
+      "count_used": 23521
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "CLEAR focus",
+      "count_used": 1116
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "ATTACK focus",
+      "count_used": 24908
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7302,
+      "candidate": "DRIVE focus",
+      "count_used": 3255
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "Attack",
+      "count_used": 33800
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "NET focus",
+      "count_used": 11687
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "LIFT focus",
+      "count_used": 23646
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "CLEAR focus",
+      "count_used": 1098
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "ATTACK focus",
+      "count_used": 24684
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7303,
+      "candidate": "DRIVE focus",
+      "count_used": 3357
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "Attack",
+      "count_used": 34409
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "NET focus",
+      "count_used": 11823
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "LIFT focus",
+      "count_used": 23640
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "CLEAR focus",
+      "count_used": 1094
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "ATTACK focus",
+      "count_used": 24940
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7304,
+      "candidate": "DRIVE focus",
+      "count_used": 3238
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "Balanced",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "Attack",
+      "count_used": 33848
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "Control",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "NET focus",
+      "count_used": 11716
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "LIFT focus",
+      "count_used": 23501
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "CLEAR focus",
+      "count_used": 1118
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "ATTACK focus",
+      "count_used": 24901
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "DROP focus",
+      "count_used": 0
+    },
+    {
+      "opponent": "Control",
+      "seed": 7305,
+      "candidate": "DRIVE focus",
+      "count_used": 3247
+    }
+  ],
+  "fixed_candidate_diagnostic": [
+    {
+      "opponent": "Balanced",
+      "candidate": "Balanced",
+      "exact_rally": 0.49999999999353395
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "Attack",
+      "exact_rally": 0.531865176901414
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "Control",
+      "exact_rally": 0.48080754172344764
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "NET focus",
+      "exact_rally": 0.4981401946871641
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "LIFT focus",
+      "exact_rally": 0.4946091899688314
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "CLEAR focus",
+      "exact_rally": 0.48834848040401413
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "ATTACK focus",
+      "exact_rally": 0.5303870667974004
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "DROP focus",
+      "exact_rally": 0.49145279007994025
+    },
+    {
+      "opponent": "Balanced",
+      "candidate": "DRIVE focus",
+      "exact_rally": 0.49865315725105414
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "Balanced",
+      "exact_rally": 0.46813482308744314
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "Attack",
+      "exact_rally": 0.4999999999945005
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "Control",
+      "exact_rally": 0.45176860606660363
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "NET focus",
+      "exact_rally": 0.4672643919863342
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "LIFT focus",
+      "exact_rally": 0.46021996872090243
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "CLEAR focus",
+      "exact_rally": 0.45818581884886084
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "ATTACK focus",
+      "exact_rally": 0.49689071685734315
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "DROP focus",
+      "exact_rally": 0.4607733895684162
+    },
+    {
+      "opponent": "Attack",
+      "candidate": "DRIVE focus",
+      "exact_rally": 0.4684987463106236
+    },
+    {
+      "opponent": "Control",
+      "candidate": "Balanced",
+      "exact_rally": 0.5191924582639815
+    },
+    {
+      "opponent": "Control",
+      "candidate": "Attack",
+      "exact_rally": 0.5482313939216445
+    },
+    {
+      "opponent": "Control",
+      "candidate": "Control",
+      "exact_rally": 0.49999999999347566
+    },
+    {
+      "opponent": "Control",
+      "candidate": "NET focus",
+      "exact_rally": 0.515186948502093
+    },
+    {
+      "opponent": "Control",
+      "candidate": "LIFT focus",
+      "exact_rally": 0.5163637533549204
+    },
+    {
+      "opponent": "Control",
+      "candidate": "CLEAR focus",
+      "exact_rally": 0.5086881144040337
+    },
+    {
+      "opponent": "Control",
+      "candidate": "ATTACK focus",
+      "exact_rally": 0.5477684562208862
+    },
+    {
+      "opponent": "Control",
+      "candidate": "DROP focus",
+      "exact_rally": 0.5115433735160336
+    },
+    {
+      "opponent": "Control",
+      "candidate": "DRIVE focus",
+      "exact_rally": 0.5169822630673727
+    }
+  ],
+  "example": {
+    "stroke": 2,
+    "hitter": 2,
+    "type": "NET",
+    "state": "SERVE|NET|2|2",
+    "sampled_metadata": {
+      "shot_type": "擋小球",
+      "zone": 2,
+      "hit_area": 6,
+      "player_location_area": 8,
+      "opponent_location_area": 8,
+      "hit_height": 2,
+      "landing_height": 2
+    },
+    "terminal_probabilities": {
+      "continue": 0.9698492462311558,
+      "p1_win": 0.03015075376884422,
+      "p2_win": 0.0
+    },
+    "next_hitter": 1,
+    "outcome": "continue",
+    "markov_next": {
+      "NET": 0.45077720207253885,
+      "LIFT": 0.47150259067357514,
+      "CLEAR": 0.0,
+      "ATTACK": 0.010362694300518135,
+      "DROP": 0.0,
+      "DRIVE": 0.06735751295336788
+    },
+    "rf_next_raw": {
+      "NET": 0.2953807574097737,
+      "LIFT": 0.525315020552009,
+      "CLEAR": 0.002392475437963863,
+      "ATTACK": 0.008970970324873121,
+      "DROP": 0.003147434788538291,
+      "DRIVE": 0.16479334148684185
+    },
+    "baseline_hybrid_next": {
+      "NET": 0.3971585243402584,
+      "LIFT": 0.49128953610486137,
+      "CLEAR": 0.0,
+      "ATTACK": 0.00989477656991039,
+      "DROP": 0.0,
+      "DRIVE": 0.10165716298496995
+    },
+    "executed_next_distribution": {
+      "NET": 0.2663188567510554,
+      "LIFT": 0.6588788081864686,
+      "CLEAR": 0.0,
+      "ATTACK": 0.006635047273083414,
+      "DROP": 0.0,
+      "DRIVE": 0.06816728778939264
+    },
+    "decision": {
+      "candidate_win_probability": {
+        "Balanced": 0.5348987915553964,
+        "Attack": 0.534336690465989,
+        "Control": 0.5311753234631748,
+        "NET focus": 0.5295587922483077,
+        "LIFT focus": 0.5386833674446531,
+        "CLEAR focus": 0.5348987915553964,
+        "ATTACK focus": 0.5353940760089936,
+        "DROP focus": 0.5348987915553964,
+        "DRIVE focus": 0.536094029049659
+      },
+      "selected_strategy": "LIFT focus",
+      "conditional_on_continuation": true,
+      "rollout_continuation": "Attack",
+      "planning_budget_per_post_state": 2048
+    },
+    "sampled_next_type": "NET"
+  },
+  "trace_results": {
+    "Balanced": [
+      21,
+      18
+    ],
+    "Attack": [
+      21,
+      17
+    ],
+    "Control": [
+      21,
+      11
+    ]
+  },
+  "cached_lookup_microseconds": 0.10570113333111901,
+  "elapsed_seconds": 10.974833188000048
+}

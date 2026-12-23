@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "chromium_cases": 4,
+  "live_join_score": [
+    0,
+    1
+  ],
+  "live_opponent_observations": 9,
+  "checks": [
+    "真实 WebGL 四类末拍，加分前后与回放",
+    "P1 末拍失误，P2 得分和下一发球方",
+    "真实后端自由对局与在线风格概率",
+    "中途风格切换赛后复核页面",
+    "系统验证页面"
+  ]
+}

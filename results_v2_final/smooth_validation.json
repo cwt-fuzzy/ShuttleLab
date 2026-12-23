@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "seed": 2027,
+    "opponent": "Attack",
+    "viewport": [
+      1280,
+      800
+    ],
+    "step_request_artificial_delay_ms": 180,
+    "rendering": "Chromium software WebGL",
+    "comparison": "same seed and first eight displayed strokes; final run includes shared CPU resource contention, so wall time or FPS are not compared"
+  },
+  "runs": {
+    "original": {
+      "displayed_strokes": 8,
+      "observed_dom_mutations": 1321,
+      "sampled_busy_frames_without_time_advance": 5,
+      "median_total_render_calls": 378.0,
+      "camera_fov_values": [
+        23.5
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "style_belief": {
+        "Balanced": 0.2721151640406296,
+        "Attack": 0.3687553068481704,
+        "Control": 0.3591295291112001
+      },
+      "telemetry": null,
+      "browser_errors": []
+    },
+    "async_incremental": {
+      "displayed_strokes": 8,
+      "observed_dom_mutations": 327,
+      "sampled_busy_frames_without_time_advance": 0,
+      "median_total_render_calls": 387,
+      "camera_fov_values": [
+        31.28
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "style_belief": {
+        "Balanced": 0.2721151640406296,
+        "Attack": 0.3687553068481704,
+        "Control": 0.3591295291112001
+      },
+      "telemetry": {
+        "frames": 59,
+        "appended": 7,
+        "fullBuilds": 3,
+        "prefetches": 7,
+        "requestsReady": 7,
+        "lateWaits": 0,
+        "lateWaitMs": 0,
+        "canvasResizes": 2,
+        "shotTransitions": 10
+      },
+      "browser_errors": []
+    },
+    "smooth_final": {
+      "displayed_strokes": 8,
+      "observed_dom_mutations": 324,
+      "sampled_busy_frames_without_time_advance": 0,
+      "median_total_render_calls": 269.0,
+      "camera_fov_values": [
+        31.28
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "style_belief": {
+        "Balanced": 0.2721151640406296,
+        "Attack": 0.3687553068481704,
+        "Control": 0.3591295291112001
+      },
+      "telemetry": {
+        "frames": 61,
+        "appended": 7,
+        "fullBuilds": 3,
+        "prefetches": 7,
+        "requestsReady": 7,
+        "lateWaits": 0,
+        "lateWaitMs": 0,
+        "canvasResizes": 2,
+        "shotTransitions": 10
+      },
+      "browser_errors": []
+    }
+  },
+  "checks": {
+    "same_score_and_style_belief": true,
+    "all_seven_next_strokes_prefetched": true,
+    "no_late_boundary_waits": true
+  },
+  "score_browser_regression": {
+    "status": "PASS",
+    "chromium_cases": 4,
+    "live_join_score": [
+      0,
+      1
+    ],
+    "live_opponent_observations": 9,
+    "checks": [
+      "真实 WebGL 四类末拍，加分前后与回放",
+      "P1 末拍失误，P2 得分和下一发球方",
+      "真实后端自由对局与在线风格概率",
+      "中途风格切换赛后复核页面",
+      "系统验证页面"
+    ]
+  }
+}

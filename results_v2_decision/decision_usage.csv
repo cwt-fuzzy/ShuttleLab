@@ -1,0 +1,136 @@
+﻿opponent,seed,candidate,count_used
+Balanced,7301,Balanced,0
+Balanced,7301,Attack,38424
+Balanced,7301,Control,0
+Balanced,7301,NET focus,8021
+Balanced,7301,LIFT focus,10441
+Balanced,7301,CLEAR focus,1048
+Balanced,7301,ATTACK focus,22841
+Balanced,7301,DROP focus,9864
+Balanced,7301,DRIVE focus,5413
+Balanced,7302,Balanced,0
+Balanced,7302,Attack,38517
+Balanced,7302,Control,0
+Balanced,7302,NET focus,7939
+Balanced,7302,LIFT focus,10523
+Balanced,7302,CLEAR focus,1059
+Balanced,7302,ATTACK focus,23095
+Balanced,7302,DROP focus,9863
+Balanced,7302,DRIVE focus,5368
+Balanced,7303,Balanced,0
+Balanced,7303,Attack,38239
+Balanced,7303,Control,0
+Balanced,7303,NET focus,8052
+Balanced,7303,LIFT focus,10361
+Balanced,7303,CLEAR focus,1047
+Balanced,7303,ATTACK focus,22450
+Balanced,7303,DROP focus,9885
+Balanced,7303,DRIVE focus,5504
+Balanced,7304,Balanced,0
+Balanced,7304,Attack,38616
+Balanced,7304,Control,0
+Balanced,7304,NET focus,8046
+Balanced,7304,LIFT focus,10560
+Balanced,7304,CLEAR focus,1047
+Balanced,7304,ATTACK focus,23002
+Balanced,7304,DROP focus,9891
+Balanced,7304,DRIVE focus,5387
+Balanced,7305,Balanced,0
+Balanced,7305,Attack,38147
+Balanced,7305,Control,0
+Balanced,7305,NET focus,7988
+Balanced,7305,LIFT focus,10348
+Balanced,7305,CLEAR focus,1082
+Balanced,7305,ATTACK focus,22887
+Balanced,7305,DROP focus,9861
+Balanced,7305,DRIVE focus,5421
+Attack,7301,Balanced,0
+Attack,7301,Attack,35118
+Attack,7301,Control,0
+Attack,7301,NET focus,6486
+Attack,7301,LIFT focus,7915
+Attack,7301,CLEAR focus,0
+Attack,7301,ATTACK focus,31711
+Attack,7301,DROP focus,0
+Attack,7301,DRIVE focus,8409
+Attack,7302,Balanced,0
+Attack,7302,Attack,35746
+Attack,7302,Control,0
+Attack,7302,NET focus,6579
+Attack,7302,LIFT focus,7698
+Attack,7302,CLEAR focus,0
+Attack,7302,ATTACK focus,31985
+Attack,7302,DROP focus,0
+Attack,7302,DRIVE focus,8860
+Attack,7303,Balanced,0
+Attack,7303,Attack,35169
+Attack,7303,Control,0
+Attack,7303,NET focus,6601
+Attack,7303,LIFT focus,7680
+Attack,7303,CLEAR focus,0
+Attack,7303,ATTACK focus,31777
+Attack,7303,DROP focus,0
+Attack,7303,DRIVE focus,8647
+Attack,7304,Balanced,0
+Attack,7304,Attack,35558
+Attack,7304,Control,0
+Attack,7304,NET focus,6554
+Attack,7304,LIFT focus,7748
+Attack,7304,CLEAR focus,0
+Attack,7304,ATTACK focus,31740
+Attack,7304,DROP focus,0
+Attack,7304,DRIVE focus,8834
+Attack,7305,Balanced,0
+Attack,7305,Attack,35681
+Attack,7305,Control,0
+Attack,7305,NET focus,6558
+Attack,7305,LIFT focus,7761
+Attack,7305,CLEAR focus,0
+Attack,7305,ATTACK focus,31797
+Attack,7305,DROP focus,0
+Attack,7305,DRIVE focus,8674
+Control,7301,Balanced,0
+Control,7301,Attack,34361
+Control,7301,Control,0
+Control,7301,NET focus,11948
+Control,7301,LIFT focus,23539
+Control,7301,CLEAR focus,1103
+Control,7301,ATTACK focus,24748
+Control,7301,DROP focus,0
+Control,7301,DRIVE focus,3277
+Control,7302,Balanced,0
+Control,7302,Attack,34615
+Control,7302,Control,0
+Control,7302,NET focus,12158
+Control,7302,LIFT focus,23521
+Control,7302,CLEAR focus,1116
+Control,7302,ATTACK focus,24908
+Control,7302,DROP focus,0
+Control,7302,DRIVE focus,3255
+Control,7303,Balanced,0
+Control,7303,Attack,33800
+Control,7303,Control,0
+Control,7303,NET focus,11687
+Control,7303,LIFT focus,23646
+Control,7303,CLEAR focus,1098
+Control,7303,ATTACK focus,24684
+Control,7303,DROP focus,0
+Control,7303,DRIVE focus,3357
+Control,7304,Balanced,0
+Control,7304,Attack,34409
+Control,7304,Control,0
+Control,7304,NET focus,11823
+Control,7304,LIFT focus,23640
+Control,7304,CLEAR focus,1094
+Control,7304,ATTACK focus,24940
+Control,7304,DROP focus,0
+Control,7304,DRIVE focus,3238
+Control,7305,Balanced,0
+Control,7305,Attack,33848
+Control,7305,Control,0
+Control,7305,NET focus,11716
+Control,7305,LIFT focus,23501
+Control,7305,CLEAR focus,1118
+Control,7305,ATTACK focus,24901
+Control,7305,DROP focus,0
+Control,7305,DRIVE focus,3247

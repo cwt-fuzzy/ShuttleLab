@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShuttleLab · 单局技战术分析报告 · {{a.seed}}</title><style>{{css|safe}}</style><body>
+{% if not portable %}{{nav|safe}}{% endif %}
+<main class="wrap {{'paper' if portable else ''}}">
+<div class="head row"><div><div class="kicker">SHUTTLELAB　 /　 MATCH REVIEW</div><h1>{{'羽毛球单局技战术分析报告' if portable else '赛后智能技战术分析'}}</h1><p id="meta"></p></div><div class="actions">{% if not portable %}<a class="btn" href="/home">切换比赛</a><a class="btn" href="/api/review/{{sid}}/trace">逐拍 JSON</a><a class="btn primary" href="/review/{{sid}}?download">↓ 下载科研报告</a>{% endif %}<button onclick="window.print()">打印 / PDF</button></div></div>
+<div id="kpis" class="four"></div>
+<div class="twocol"><div class="panel"><div class="subhead"><div><h2>比分走势</h2><p>选择图中的得分点，定位对应回合</p></div><div class="legend"><span class="teal">P1 我方</span><span class="orange">P2 对手</span></div></div><div id="curve"></div><div class="row"><small id="service"></small><small>横轴为已完成回合</small></div></div>
+<div class="panel"><h2>关键回合</h2><p>按比分影响、相持长度和决策误差筛选</p><div id="keys"></div></div></div>
+<div class="panel long" id="point"><div class="subhead"><div><h2 id="rtitle"></h2><p id="rnote"></p></div><div class="actions"><button id="prev">上一分</button><select id="rally" aria-label="选择回合"></select><button id="next">下一分</button>{% if not portable %}<a id="replay" class="btn primary">三维回看 ↗</a>{% endif %}</div></div><div class="stack" id="shots"></div><div id="detail" class="detail"></div></div>
+<div class="panel long" id="beliefPanel" hidden><h2>在线风格识别轨迹</h2><p>每次 P2 非发球应答执行后更新。三个概率之和为 100%，用于当拍 AI 搜索。</p><div id="beliefChart"></div><div id="beliefSummary" class="note"></div></div>
+<div class="sections"><h2>技战术表现</h2><small>全局统计，切换回合不改变以下结果</small></div>
+<div class="grid"><div class="panel"><div class="subhead"><h2>双方技术使用率</h2><div class="legend"><span class="teal">P1</span><span class="orange">P2</span></div></div><div id="tech"></div><div class="note" id="contrast"></div></div><div class="panel"><h2>模拟落区分布</h2><p>击球方视角，从近网到后场。仅统计有区域编码的非发球动作。</p><div class="half gap" id="zones"></div><div class="note" id="zoneNote"></div></div></div>
+<div class="panel long"><h2>对手来球与我方应答</h2><p>按 P2 来球分类，统计 P1 实际回球。点击定位可回看该类中选择遗憾最大的一拍，无搜索时定位首次应答。</p><div id="answers" class="scroll gap"></div><div id="answerText" class="note"></div></div>
+<div class="panel long"><h2>局势分段</h2><p>按已打回合数大致等分成三段，比较 P1 得分、相持长度与进攻频率。</p><div id="periods" class="scroll gap"></div></div>
+<div class="grid"><div class="panel"><h2>对手动作预测</h2><p id="prednote"></p><div id="perf" class="scroll gap"></div><div id="predtext" class="note"></div></div><div class="panel"><h2>预测混淆矩阵</h2><p>行是 P2 模拟动作，列是风格修正后概率最高的动作，单位为拍。</p><div id="matrix" class="scroll gap"></div></div></div>
+<div class="sections"><h2>AI 决策复核</h2><small>统一用固定进攻延续策略核算，单位为百分点（pp）</small></div>
+<div id="audit" class="four"></div><div class="grid"><div class="panel"><h2>战术使用与切换</h2><p id="switch"></p><div id="groups" class="scroll gap"></div></div><div class="panel"><h2>决策收益与偏差</h2><div id="insights"></div></div></div>
+<div class="panel long"><h2>实验设置与统计口径</h2><div class="scroll gap" id="configs"></div><div id="method" class="gap"></div></div>
+<details class="panel long" id="log"><summary>完整回合明细</summary><div id="ledger" class="scroll gap"></div></details>
+<footer>ShuttleLab V2 · 4E　 /　记录编号 {{sid}}　 /　模型 SHA-256　{{a.kernel}}</footer></main>
+<script>const a={{a|tojson}},sid={{sid|tojson}};{{js|safe}}</script></body></html>

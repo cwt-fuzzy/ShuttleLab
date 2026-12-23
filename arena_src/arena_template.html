@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShuttleLab · 三维战术回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf4fa;background:#080f19;font:14px/1.45 "Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;--c:#53e7d6;--line:#233346;--sub:#9aadc1;color-scheme:dark}button,select,input{font:inherit;cursor:pointer;accent-color:var(--c)}button,select{border:1px solid #2d4055;background:#162536;color:#c1d0e1;border-radius:7px;padding:8px 12px;white-space:nowrap}button:hover,select:hover{background:#233c51}button.active,button[aria-pressed=true]{background:#123c40;color:#6df3e3;border-color:#24756f}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
+header,.flex,nav,.row,.control,.tools,.score div,.item,.settings label{display:flex;align-items:center;gap:10px}header,.row,.tools,.settings label{justify-content:space-between}
+header{background:#0d1825;border-bottom:1px solid var(--line);height:65px;padding:0 2.2vw}header strong{font:italic 800 24px Arial;letter-spacing:-.7px}header b{font-size:15px;margin-left:12px;border-left:1px solid #344557;padding-left:20px}header small{font-size:12px;color:var(--sub)}.mark{width:30px;height:25px;transform:skew(-22deg);background:linear-gradient(to right,#1a888a 24%,transparent 24% 36%,#25bdb2 36% 60%,transparent 60% 72%,#6ff4d8 72%);margin:0 5px}
+main{max-width:1950px;margin:auto;padding:17px 2vw 14px}.tools{margin-bottom:14px;flex-wrap:wrap}.tools label{font-size:12px;color:var(--sub)}.tools select{font-size:13px;padding:8px 10px}.tools button{padding:7px 11px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,22vw,350px);align-items:start;gap:16px}#view,aside{background:#101c2b;border:1px solid var(--line);border-radius:13px;overflow:hidden}#view{display:flex;flex-direction:column}#view:fullscreen{border:0;border-radius:0;height:100vh}#view:fullscreen #stage{flex:1}
+nav{padding:9px 13px;flex-wrap:wrap;background:#101c2b;gap:5px}nav button{padding:6px 11px;font-size:13px;border-color:transparent;background:transparent}nav #fs{margin-left:auto;font-size:13px}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:#08121e;height:clamp(440px,calc(100dvh - 310px),980px);min-height:360px}
+canvas,.vignette,.hud{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#court{pointer-events:auto;touch-action:none;cursor:grab}#court:active{cursor:grabbing}.vignette{background:radial-gradient(ellipse at 50% 48%,transparent 44%,rgba(3,9,19,.39) 98%),linear-gradient(#0004,transparent 14% 85%,#0006);box-shadow:inset 0 6px #050b12,inset 0 -6px #050b12}.hud{padding:21px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.score{border-radius:6px;overflow:hidden;background:#081727ec;box-shadow:0 3px 14px #0004;width:174px;line-height:1.2}.score small{display:block;font:800 10px Arial;letter-spacing:1.15px;padding:7px 10px;background:#1a3345;color:#a5f7ed}.score div{font-size:12px;gap:7px;border-top:1px solid #2d3c4a;padding-left:9px}.score div:before{content:"";width:4px;height:15px;background:#22e3ed}.score div+div:before{background:#ff843c}.score b{margin-left:auto;min-width:40px;text-align:center;background:#dcebf0;color:#051622;font:800 20px/30px Arial}.score strong{font-size:13px}.score footer{background:#05101c;padding:7px 10px;font-size:11px;color:#d2e2ee}
+.badge,.legend,#point,.speed{background:#07121fdc;padding:7px 11px;border-radius:6px;line-height:1.5;box-shadow:0 1px 6px #0003;font-size:12px}.badge{position:absolute;top:21px;right:21px;display:flex;align-items:center;gap:9px}.badge i{width:6px;height:6px;background:var(--c);border-radius:50%;box-shadow:0 0 7px #3edac2}.badge b{color:#72ebd9;font-size:11px}.badge span{color:#d1dfe8}.badge em{font:600 12px Arial;color:#fff}.legend{display:flex;gap:15px;font-size:11px;color:#e6f2f8}.legend i{vertical-align:middle;display:inline-block;width:21px;border-top:2px solid;margin-right:6px}.legend #rec i{border-top:2px dashed #ffda73}.speed{position:absolute;right:21px;bottom:21px;font-size:11px;color:#adc0cf}.speed b{display:block;color:white;font:700 16px Arial;margin-top:2px}#point{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;color:#fff3ac}
+.playbar{padding:13px 17px 15px;border-top:1px solid var(--line)}#seek{margin:0 0 15px;appearance:none;display:block;width:100%;height:5px;border-radius:6px;background:linear-gradient(to right,#50daca var(--level),#304355 var(--level))}#seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #48dec655}.control{gap:7px;flex-wrap:wrap}.control button,.control select{font-size:12px;padding:8px 11px}.control #play{font-weight:bold;background:var(--c);color:#052622;border-color:var(--c);min-width:86px}.control label{font-size:12px;color:#b7c9d8;display:flex;align-items:center;gap:3px}#elapsed{font:12px monospace;color:#adbdce;margin-left:auto}#num{font:700 13px monospace;color:#e8f3f5}
+aside{max-height:calc(100dvh - 163px);min-height:450px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5062 transparent}section,details{padding:15px 17px;border-bottom:1px solid var(--line)}h2,h3,p{margin:0}h2{font-size:15px}h3{font-size:13px}small,p,.muted{color:var(--sub);font-size:12px}p{line-height:1.7}#summary{font-size:12px;color:var(--sub)}.shotInfo{margin-top:14px;padding:11px 12px;border-left:3px solid #44d6ce;background:#142839;border-radius:4px}.shotInfo b{font-size:19px}.shotInfo span{color:#bed1de;font-size:12px}#action{font-size:19px;color:#ffde83;margin:0 0 4px}.item{margin:11px 0;font-size:12px;gap:7px}.item span{width:73px}.item div{height:5px;flex:1;background:#293c50;border-radius:5px;overflow:hidden}.item i{display:block;height:100%}.item b{font:600 12px Arial;text-align:right;width:45px}#heatmap{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 0}#heatmap span{text-align:center;font:600 12px/28px Arial;border-radius:3px}.row label{font-size:12px;color:var(--c);display:flex;align-items:center}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px;font-size:12px;color:#bfcedb;margin-top:13px}input[type=checkbox]{width:14px;height:14px}
+summary{font-size:13px;font-weight:600;cursor:pointer}details p{margin-top:10px}#posebox button{font-size:12px;padding:6px 9px}#posebox .flex{flex-wrap:wrap;gap:5px;margin-top:10px}.inspect .hud,.inspect #analytics,.inspect #heatsec{display:none}.inspect #stage:after{content:'姿态检查';position:absolute;top:15px;left:15px;background:#071422cb;padding:7px 12px;border-radius:6px;pointer-events:none}
+.foot{margin-top:10px;font-size:11px;color:#8198ac;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}#error{position:absolute;inset:15%;padding:30px;background:#162131;border-radius:12px;z-index:5;line-height:2}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 265px;gap:11px}nav button{padding:5px 8px}.control{gap:5px}.control button{padding:7px}.hud{padding:13px}.badge{top:13px;right:13px}.speed{right:13px;bottom:13px}.score{width:148px}.score div{font-size:11px}.tools .muted{display:none}.playbar{padding:12px}.tools label{display:none}}
+@media(max-width:850px){header{height:55px}header strong{font-size:20px}header small{display:none}header b{font-size:13px}.layout{display:flex;flex-direction:column}#view,aside{width:100%}aside{max-height:none}.tools,.tools .flex{gap:5px;flex-wrap:wrap}.tools select{padding:7px 5px}.tools button{padding:6px 8px}#stage{height:60vw;min-height:390px}.foot{padding:7px}.settings{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){header b{margin:0;padding-left:9px}.tools button#reset,.speed,.score small{display:none}.hud{padding:10px}.score{width:120px}.score div{padding-left:4px;gap:4px;font-size:10px}.score b{min-width:28px;font-size:16px;line-height:22px}.score footer{font-size:9px;padding:5px}.badge{padding:5px 6px;gap:5px;font-size:10px}.control{gap:7px}nav{gap:3px;padding:6px}nav button,nav #fs{padding:6px 5px;font-size:11px}.legend{font-size:10px;gap:8px}.tools .flex{width:100%}.tools select{font-size:12px}.settings{grid-template-columns:1fr 1fr}}
+
+/* Broadcast edition. Keep both desktop columns aligned and reserve a visible scroll rail. */
+.legend{background:#081621e8;gap:14px;padding:8px 12px;font-weight:500}
+.legend #rec i{border-top:1.5px dashed #f8d780bb}
+#rec{color:#f9daa0}
+#point{top:20px;bottom:auto;font-size:15px;padding:7px 18px;background:#071523f2;border:1px solid #ffdc7e66}
+.shotInfo{margin-top:9px;padding:8px 11px}
+.shotInfo b,#action{font-size:17px}
+#action{margin:10px 0 2px}
+#hint{display:block}
+.item{margin:8px 0}
+#compare{line-height:1.55;min-height:3.1em}
+#heatmap{margin:7px 0}
+#heatmap span{line-height:25px}
+.settings{margin-top:10px;gap:6px 18px}
+.settings label:hover,summary:hover{color:#72ebd9}
+aside section,aside details{padding:12px 15px}
+aside details{border-bottom:none}
+aside button{padding:6px 10px;font-size:13px}
+aside{scrollbar-color:#648395 #101d2c;scrollbar-gutter:stable;scrollbar-width:auto}
+aside::-webkit-scrollbar{width:9px}
+aside::-webkit-scrollbar-thumb{background:#587083;border-radius:5px;border:2px solid #101c2b}
+aside:focus-visible{outline:2px solid #48dec6}
+/* Distribute any spare height across sections. Keep controls still when a serve has only one bar. */
+@media(min-width:851px){
+ .layout{align-items:stretch;grid-template-rows:minmax(0,auto)}
+ .layout aside{contain:size;align-self:stretch;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;scrollbar-gutter:auto}
+ aside section,aside details{flex-shrink:0}
+ #analytics,#heatsec,#controls{display:flex;flex-direction:column;justify-content:space-between;flex-grow:1}
+ #controls{flex-grow:.65}
+ #list{min-height:calc(3 * 1.45 * 12px + 4 * var(--bar-gap))}
+ .item{margin:var(--bar-gap) 0}
+ aside{--bar-gap:clamp(4px,calc(2vh - 11px),11px)}
+ .settings{row-gap:clamp(3px,calc(2.8vh - 19px),12px)}
+ #heatmap span{line-height:clamp(21px,calc(3.5vh - 5px),34px)}
+ #controls>.flex button{flex:1}
+ .inspect aside{display:block}
+ #analytics,#heatsec,#controls{scroll-margin-block:8px}
+}
+@media(min-width:1101px) and (min-height:970px){
+ aside section,aside details{padding:15px 18px}
+ aside h2,aside h3{font-size:15px}
+ #action{font-size:19px}
+ .settings,aside p,.item,aside small,#heatmap span{font-size:13px}
+ #list{min-height:calc(3 * 1.45 * 13px + 4 * var(--bar-gap))}
+ .item span{width:80px}
+}
+@media(min-width:851px){
+ aside{max-height:clamp(578px,calc(100dvh - 169px),1121px);min-height:0}
+ #stage{height:clamp(440px,calc(100dvh - 309px),980px)}
+}
+@media(min-width:851px) and (max-height:960px){
+ header{height:54px}main{padding:11px 1.65vw 8px}.tools{margin-bottom:10px}
+ #stage{height:clamp(420px,calc(100dvh - 266px),720px)}
+ nav{padding:6px 12px}.playbar{padding:10px 15px 11px}
+ aside{max-height:calc(100dvh - 138px);--bar-gap:6px}
+ aside section,aside details{padding:9px 13px}
+ #action{margin:7px 0 1px}.item{margin:6px 0}
+ .settings{gap:4px 15px;margin-top:8px}.shotInfo{margin-top:7px;padding:6px 10px}
+ #heatmap span{line-height:23px}
+}
+@media(min-width:851px) and (max-height:810px){
+ aside{--bar-gap:4px}aside section,aside details{padding:7px 11px}
+ .item{margin:4px 0}
+ .shotInfo{margin-top:5px;padding:4px 9px}
+ .shotInfo b,#action{font-size:15px}
+ #action{margin-top:5px}#heatmap{margin:5px 0}#heatmap span{line-height:20px}
+ .settings{row-gap:2px;margin-top:5px}aside button{padding:4px 9px}
+ #compare{font-size:11.5px}
+}
+@media(max-width:850px){aside{scrollbar-gutter:auto}#point{top:28%;font-size:13px}}
+@media(max-width:560px){.legend{font-size:10px;gap:9px;padding:6px 8px}.legend i{width:15px}}
+</style>
+<body>
+<header><div class="flex"><i class="mark"></i><strong>ShuttleLab</strong><b>三维战术回放</b></div><small>V2.0　 /　羽毛球单打　 ·　离线仿真</small></header>
+<main>
+<div class="tools"><div class="flex"><label for="game">模拟对手</label><select id="game" aria-label="模拟对手"><option value="0">均衡型对手</option><option value="1">进攻型对手</option><option value="2">控制型对手</option></select>
+<button id="back" aria-label="上一回合">‹</button><select id="rally" aria-label="选择回合"></select><button id="next" aria-label="下一回合">›</button></div><div class="flex"><span class="muted">拖动旋转　滚轮缩放　Shift + 拖动平移</span><button id="reset">重置视图与回合</button></div></div>
+<div class="layout">
+<div id="view">
+<nav><button data-view="broadcast">转播视角</button><button data-view="top">战术俯视</button><button data-view="behind">后场</button><button data-view="side">侧面</button><button data-view="player">球员特写</button><button id="fs">全屏 ⛶</button></nav>
+<div id="stage"><canvas id="court"></canvas><div class="vignette"></div><canvas id="overlay"></canvas>
+<div class="hud"><div class="score"><small>SHUTTLELAB  /  REPLAY</small><div><strong>P1</strong> 智能决策方<b id="score1"></b></div><div><strong>P2</strong> 模拟对手<b id="score2"></b></div><footer id="shot"></footer></div>
+<div class="badge"><span id="viewName">转播</span><em id="rateLabel">1×</em><i></i><b id="model"></b></div>
+<div class="legend" id="legend"><span><i id="path"></i><span id="playedText">执行球路</span></span><span id="rec"><i></i><span id="guideText">推荐示意</span></span></div>
+<div class="speed">瞬时球速估计<b id="speed"></b></div><div id="point" hidden></div></div>
+<div id="error" hidden>无法加载三维场景。请在启用图形加速的新版 Chrome 或 Edge 中打开。</div></div>
+<div class="playbar"><input type="range" id="seek" aria-label="回合时间轴" min="0" max="1000" value="0"><div class="control"><button id="play">▶　播放</button><button id="repeat">重播</button><button id="minus">上一拍</button><button id="plus">下一拍</button><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><label><input type="checkbox" id="loop">连续回合</label><span id="elapsed"></span><span id="num"></span></div></div>
+</div>
+<aside tabindex="0" aria-label="逐拍分析与场景控制">
+<section id="analytics"><div class="row"><h2>逐拍分析</h2><span id="summary"></span></div><div class="row shotInfo"><span id="who"></span><b id="type"></b></div>
+<h3 id="action"></h3><small id="hint"></small><div id="list"></div><p id="compare"></p></section>
+<section id="heatsec"><div class="row"><h3 id="heatSide"></h3><label><input type="checkbox" data-toggle="heat">叠加球场</label></div><div id="heatmap"></div><div class="row"><small>近网 → 后场</small><small id="zone"></small></div></section>
+<section id="controls"><div class="row"><h3>场景控制</h3><label><input id="inspect" type="checkbox">姿态检查</label></div>
+<div class="flex" style="margin-top:10px"><button data-player="0" class="active">P1 智能方</button><button data-player="1">P2 对手</button></div>
+<div id="posebox" hidden><div class="flex"><button data-pos="center" class="active">中场</button><button data-pos="front">网前</button><button data-pos="rear">后场</button></div><div class="flex"><button class="active" data-pose="ready">准备</button><button data-pose="serve">发球</button><button data-pose="overhead">高点击球</button><button data-pose="lunge">弓步</button></div></div>
+<div class="settings">
+<label>推荐虚线<input type="checkbox" data-toggle="guide"></label><label>轨迹拖尾<input type="checkbox" data-toggle="trail"></label><label>球员标签<input type="checkbox" data-toggle="labels"></label><label>击球闪光<input type="checkbox" data-toggle="fx"></label><label>体育馆<input type="checkbox" data-toggle="arena"></label><label>实时阴影<input type="checkbox" data-toggle="shadow"></label><label>球网<input type="checkbox" data-toggle="net"></label><label>羽毛球<input type="checkbox" data-toggle="ball"></label><label>放大羽毛球<input type="checkbox" data-toggle="zoom"></label></div></section>
+<details><summary>如何读懂画面里的概率和球路</summary><p>回放选自阶段三A生成的三局模拟比赛。技术、决策和胜负来自模型记录。选策后的六种技术概率与相应训练样本的场内九区频率加权，得到落点热区。行从上到下依次为前、中、后场，左右按击球方观察方向排列。</p><p>勾选“叠加球场”后，转播画面仅标出最高频率，战术俯视显示全部九格。黄虚线指向热区频率最高的区域，弧度参考概率最高的技术。彩色线展示已采样技术的示意轨迹。两条线的空间位置均为示意。战术胜率是回合收益估计，不能当成落点概率。</p><p>动画把区域样本与下一拍的技术姿势结合，场外或缺失区域回退到同类场内高频区。球员步法、飞行时间、落点与速度用于教学演示。每分归属完全沿用模型记录。</p></details>
+</aside></div><div class="foot"><span>阶段三A 模拟记录　·　球路、步法及速度为动画示意　·　热区按训练样本估算</span><span>空格 播放 / 暂停　　← → 逐拍切换</span></div>
+</main>
+<script>window.onerror=()=>{document.getElementById('error').hidden=false};window.MATCH=/*DATA*/;</script>
+<script>/*LICENSE BLOCK
+/*LICENSE*/
+*/
+/*three.min.js*/</script><script>/*arena.js*/</script><script>/*replay.js*/</script></body></html>

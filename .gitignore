@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+# Credentials and machine-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Dependencies and scratch
+node_modules/
+*.log
+*.tmp
+*.zip
+# Private runtime-generated archives and jobs (keep checked-in reference data)
+results_v2_live/deployed/
+results_v2_lab/jobs/
+results_v2_advisor/jobs/
+results_v2_advisor/sensitivity_jobs/
+# Optional experiment scratch directories
+results_v2_decision_quick/

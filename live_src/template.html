@@ -1,0 +1,207 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShuttleLab · 智能战术实时仿真</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf4fa;background:#080f19;font:14px/1.45 "Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;--c:#53e7d6;--line:#233346;--sub:#9aadc1;color-scheme:dark}button,select,input{font:inherit;cursor:pointer;accent-color:var(--c)}button,select{border:1px solid #2d4055;background:#162536;color:#c1d0e1;border-radius:7px;padding:8px 12px;white-space:nowrap}button:hover,select:hover{background:#233c51}button.active,button[aria-pressed=true]{background:#123c40;color:#6df3e3;border-color:#24756f}button:disabled{opacity:.35;cursor:default}[hidden]{display:none!important}
+header,.flex,nav,.row,.control,.tools,.score div,.item,.settings label{display:flex;align-items:center;gap:10px}header,.row,.tools,.settings label{justify-content:space-between}
+header{background:#0d1825;border-bottom:1px solid var(--line);height:65px;padding:0 2.2vw}header strong{font:italic 800 24px Arial;letter-spacing:-.7px}header b{font-size:15px;margin-left:12px;border-left:1px solid #344557;padding-left:20px}header small{font-size:12px;color:var(--sub)}.mark{width:30px;height:25px;transform:skew(-22deg);background:linear-gradient(to right,#1a888a 24%,transparent 24% 36%,#25bdb2 36% 60%,transparent 60% 72%,#6ff4d8 72%);margin:0 5px}
+main{max-width:1950px;margin:auto;padding:17px 2vw 14px}.tools{margin-bottom:14px;flex-wrap:wrap}.tools label{font-size:12px;color:var(--sub)}.tools select{font-size:13px;padding:8px 10px}.tools button{padding:7px 11px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,22vw,350px);align-items:start;gap:16px}#view,aside{background:#101c2b;border:1px solid var(--line);border-radius:13px;overflow:hidden}#view{display:flex;flex-direction:column}#view:fullscreen{border:0;border-radius:0;height:100vh}#view:fullscreen #stage{flex:1}
+nav{padding:9px 13px;flex-wrap:wrap;background:#101c2b;gap:5px}nav button{padding:6px 11px;font-size:13px;border-color:transparent;background:transparent}nav #fs{margin-left:auto;font-size:13px}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:#08121e;height:clamp(440px,calc(100dvh - 310px),980px);min-height:360px}
+canvas,.vignette,.hud{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}#court{pointer-events:auto;touch-action:none;cursor:grab}#court:active{cursor:grabbing}.vignette{background:radial-gradient(ellipse at 50% 48%,transparent 44%,rgba(3,9,19,.39) 98%),linear-gradient(#0004,transparent 14% 85%,#0006);box-shadow:inset 0 6px #050b12,inset 0 -6px #050b12}.hud{padding:21px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.score{border-radius:6px;overflow:hidden;background:#081727ec;box-shadow:0 3px 14px #0004;width:174px;line-height:1.2}.score small{display:block;font:800 10px Arial;letter-spacing:1.15px;padding:7px 10px;background:#1a3345;color:#a5f7ed}.score div{font-size:12px;gap:7px;border-top:1px solid #2d3c4a;padding-left:9px}.score div:before{content:"";width:4px;height:15px;background:#22e3ed}.score div+div:before{background:#ff843c}.score b{margin-left:auto;min-width:40px;text-align:center;background:#dcebf0;color:#051622;font:800 20px/30px Arial}.score strong{font-size:13px}.score footer{background:#05101c;padding:7px 10px;font-size:11px;color:#d2e2ee}
+.badge,.legend,#point,.speed{background:#07121fdc;padding:7px 11px;border-radius:6px;line-height:1.5;box-shadow:0 1px 6px #0003;font-size:12px}.badge{position:absolute;top:21px;right:21px;display:flex;align-items:center;gap:9px}.badge i{width:6px;height:6px;background:var(--c);border-radius:50%;box-shadow:0 0 7px #3edac2}.badge b{color:#72ebd9;font-size:11px}.badge span{color:#d1dfe8}.badge em{font:600 12px Arial;color:#fff}.legend{display:flex;gap:15px;font-size:11px;color:#e6f2f8}.legend i{vertical-align:middle;display:inline-block;width:21px;border-top:2px solid;margin-right:6px}.legend #rec i{border-top:2px dashed #ffda73}.speed{position:absolute;right:21px;bottom:21px;font-size:11px;color:#adc0cf}.speed b{display:block;color:white;font:700 16px Arial;margin-top:2px}#point{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);font-size:18px;font-weight:700;color:#fff3ac}
+.playbar{padding:13px 17px 15px;border-top:1px solid var(--line)}#seek{margin:0 0 15px;appearance:none;display:block;width:100%;height:5px;border-radius:6px;background:linear-gradient(to right,#50daca var(--level),#304355 var(--level))}#seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #48dec655}.control{gap:7px;flex-wrap:wrap}.control button,.control select{font-size:12px;padding:8px 11px}.control #play{font-weight:bold;background:var(--c);color:#052622;border-color:var(--c);min-width:86px}.control label{font-size:12px;color:#b7c9d8;display:flex;align-items:center;gap:3px}#elapsed{font:12px monospace;color:#adbdce;margin-left:auto}#num{font:700 13px monospace;color:#e8f3f5}
+aside{max-height:calc(100dvh - 163px);min-height:450px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5062 transparent}section,details{padding:15px 17px;border-bottom:1px solid var(--line)}h2,h3,p{margin:0}h2{font-size:15px}h3{font-size:13px}small,p,.muted{color:var(--sub);font-size:12px}p{line-height:1.7}#summary{font-size:12px;color:var(--sub)}.shotInfo{margin-top:14px;padding:11px 12px;border-left:3px solid #44d6ce;background:#142839;border-radius:4px}.shotInfo b{font-size:19px}.shotInfo span{color:#bed1de;font-size:12px}#action{font-size:19px;color:#ffde83;margin:0 0 4px}.item{margin:11px 0;font-size:12px;gap:7px}.item span{width:73px}.item div{height:5px;flex:1;background:#293c50;border-radius:5px;overflow:hidden}.item i{display:block;height:100%}.item b{font:600 12px Arial;text-align:right;width:45px}#heatmap{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:10px 0}#heatmap span{text-align:center;font:600 12px/28px Arial;border-radius:3px}.row label{font-size:12px;color:var(--c);display:flex;align-items:center}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px;font-size:12px;color:#bfcedb;margin-top:13px}input[type=checkbox]{width:14px;height:14px}
+summary{font-size:13px;font-weight:600;cursor:pointer}details p{margin-top:10px}#posebox button{font-size:12px;padding:6px 9px}#posebox .flex{flex-wrap:wrap;gap:5px;margin-top:10px}.inspect .hud,.inspect #analytics,.inspect #heatsec{display:none}.inspect #stage:after{content:'姿态检查';position:absolute;top:15px;left:15px;background:#071422cb;padding:7px 12px;border-radius:6px;pointer-events:none}
+.foot{margin-top:10px;font-size:11px;color:#8198ac;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}#error{position:absolute;inset:15%;padding:30px;background:#162131;border-radius:12px;z-index:5;line-height:2}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 265px;gap:11px}nav button{padding:5px 8px}.control{gap:5px}.control button{padding:7px}.hud{padding:13px}.badge{top:13px;right:13px}.speed{right:13px;bottom:13px}.score{width:148px}.score div{font-size:11px}.tools .muted{display:none}.playbar{padding:12px}.tools label{display:none}}
+@media(max-width:850px){header{height:55px}header strong{font-size:20px}header small{display:none}header b{font-size:13px}.layout{display:flex;flex-direction:column}#view,aside{width:100%}aside{max-height:none}.tools,.tools .flex{gap:5px;flex-wrap:wrap}.tools select{padding:7px 5px}.tools button{padding:6px 8px}#stage{height:60vw;min-height:390px}.foot{padding:7px}.settings{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){header b{margin:0;padding-left:9px}.tools button#reset,.speed,.score small{display:none}.hud{padding:10px}.score{width:120px}.score div{padding-left:4px;gap:4px;font-size:10px}.score b{min-width:28px;font-size:16px;line-height:22px}.score footer{font-size:9px;padding:5px}.badge{padding:5px 6px;gap:5px;font-size:10px}.control{gap:7px}nav{gap:3px;padding:6px}nav button,nav #fs{padding:6px 5px;font-size:11px}.legend{font-size:10px;gap:8px}.tools .flex{width:100%}.tools select{font-size:12px}.settings{grid-template-columns:1fr 1fr}}
+
+/* Broadcast edition. Keep both desktop columns aligned and reserve a visible scroll rail. */
+.legend{background:#081621e8;gap:14px;padding:8px 12px;font-weight:500}
+.legend #rec i{border-top:1.5px dashed #f8d780bb}
+#rec{color:#f9daa0}
+#point{top:20px;bottom:auto;font-size:15px;padding:7px 18px;background:#071523f2;border:1px solid #ffdc7e66}
+.shotInfo{margin-top:9px;padding:8px 11px}
+.shotInfo b,#action{font-size:17px}
+#action{margin:10px 0 2px}
+#hint{display:block}
+.item{margin:8px 0}
+#compare{line-height:1.55;min-height:3.1em}
+#heatmap{margin:7px 0}
+#heatmap span{line-height:25px}
+.settings{margin-top:10px;gap:6px 18px}
+.settings label:hover,summary:hover{color:#72ebd9}
+aside section,aside details{padding:12px 15px}
+aside details{border-bottom:none}
+aside button{padding:6px 10px;font-size:13px}
+aside{scrollbar-color:#648395 #101d2c;scrollbar-gutter:stable;scrollbar-width:auto}
+aside::-webkit-scrollbar{width:9px}
+aside::-webkit-scrollbar-thumb{background:#587083;border-radius:5px;border:2px solid #101c2b}
+aside:focus-visible{outline:2px solid #48dec6}
+/* Distribute any spare height across sections. Keep controls still when a serve has only one bar. */
+@media(min-width:851px){
+ .layout{align-items:stretch;grid-template-rows:minmax(0,auto)}
+ .layout aside{contain:size;align-self:stretch;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;scrollbar-gutter:auto}
+ aside section,aside details{flex-shrink:0}
+ #analytics,#heatsec,#controls{display:flex;flex-direction:column;justify-content:space-between;flex-grow:1}
+ #controls{flex-grow:.65}
+ #list{min-height:calc(3 * 1.45 * 12px + 4 * var(--bar-gap))}
+ .item{margin:var(--bar-gap) 0}
+ aside{--bar-gap:clamp(4px,calc(2vh - 11px),11px)}
+ .settings{row-gap:clamp(3px,calc(2.8vh - 19px),12px)}
+ #heatmap span{line-height:clamp(21px,calc(3.5vh - 5px),34px)}
+ #controls>.flex button{flex:1}
+ .inspect aside{display:block}
+ #analytics,#heatsec,#controls{scroll-margin-block:8px}
+}
+@media(min-width:1101px) and (min-height:970px){
+ aside section,aside details{padding:15px 18px}
+ aside h2,aside h3{font-size:15px}
+ #action{font-size:19px}
+ .settings,aside p,.item,aside small,#heatmap span{font-size:13px}
+ #list{min-height:calc(3 * 1.45 * 13px + 4 * var(--bar-gap))}
+ .item span{width:80px}
+}
+@media(min-width:851px){
+ aside{max-height:clamp(578px,calc(100dvh - 169px),1121px);min-height:0}
+ #stage{height:clamp(440px,calc(100dvh - 309px),980px)}
+}
+@media(min-width:851px) and (max-height:960px){
+ header{height:54px}main{padding:11px 1.65vw 8px}.tools{margin-bottom:10px}
+ #stage{height:clamp(420px,calc(100dvh - 266px),720px)}
+ nav{padding:6px 12px}.playbar{padding:10px 15px 11px}
+ aside{max-height:calc(100dvh - 138px);--bar-gap:6px}
+ aside section,aside details{padding:9px 13px}
+ #action{margin:7px 0 1px}.item{margin:6px 0}
+ .settings{gap:4px 15px;margin-top:8px}.shotInfo{margin-top:7px;padding:6px 10px}
+ #heatmap span{line-height:23px}
+}
+@media(min-width:851px) and (max-height:810px){
+ aside{--bar-gap:4px}aside section,aside details{padding:7px 11px}
+ .item{margin:4px 0}
+ .shotInfo{margin-top:5px;padding:4px 9px}
+ .shotInfo b,#action{font-size:15px}
+ #action{margin-top:5px}#heatmap{margin:5px 0}#heatmap span{line-height:20px}
+ .settings{row-gap:2px;margin-top:5px}aside button{padding:4px 9px}
+ #compare{font-size:11.5px}
+}
+@media(max-width:850px){aside{scrollbar-gutter:auto}#point{top:28%;font-size:13px}}
+@media(max-width:560px){.legend{font-size:10px;gap:9px;padding:6px 8px}.legend i{width:15px}}
+
+/* Compact live workspace, using the same court and replay controls. */
+.sourcegroup select{border-color:#39877f;color:#79eedc;font-weight:700}
+#liveStatus{font-size:12px;color:#73d9c9;white-space:nowrap}
+#liveStatus[data-kind=busy]{color:#ffd18c}
+#liveStatus[data-kind=warn]{color:#ffb37b}
+.tools{gap:8px 12px;justify-content:flex-start;align-items:center;margin-bottom:9px}
+.tools .flex{gap:6px;flex-wrap:wrap}
+.tools>.flex:last-child{margin-left:auto}
+.tools .dragHint{display:none}
+.livebar input{width:90px;border:1px solid #294255;color:#dce8ef;background:#142334;border-radius:7px;padding:7px 7px;font-size:12px}
+.tools button.primary{color:#062a28;background:#53e7d6;border-color:#53e7d6;font-weight:700}
+.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:7px 17px;border:1px solid #253747;background:#101c2b;padding:7px 12px;border-radius:8px;margin:0 0 10px;font-size:11px;color:#99aebc}
+.metrics b{font-size:12px;color:#e3f1f6;font-variant-numeric:tabular-nums}
+.metrics span:first-child{color:#6ce8cc}
+.statusdot{display:inline-block;width:6px;height:6px;background:#48dec6;border-radius:100%;margin-right:7px}
+#configNote{margin-left:auto;font-size:10px;opacity:.85}
+#decisionDetail{display:block;flex-shrink:0;padding:9px 14px;background:#102332}
+#decisionDetail b#liveDecisionText{display:block;color:#f9db92;font-size:13px;margin:5px 0 2px}
+#decisionDetail p{font-size:11px}
+#decisionDetail details{padding:5px 0 0;border:0;font-size:11px}
+#decisionDetail summary{font-size:11px;color:#86b9bd}
+#liveDetailBody{padding-top:6px}.smallmeta{font-size:11px;color:#9aadc1;overflow-wrap:anywhere}
+#liveDetailBody h4{font-size:11px;margin:10px 0 4px;color:#86d5cc}
+.miniline{display:flex;justify-content:space-between;color:#c7d7df;font-size:11px;line-height:1.6;padding:1px 2px;border-bottom:1px solid #223647}
+.miniline b{font-variant-numeric:tabular-nums;color:#f3dfad}.blendgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:3px;text-align:right;font-size:10px;padding:3px 0;border-bottom:1px solid #223647;font-variant-numeric:tabular-nums;color:#dbe8ef}.blendgrid span:first-child{text-align:left}.blendhead{color:#8fadb8}
+body:has(#liveMetrics:not([hidden])) #stage{height:clamp(395px,calc(100dvh - 355px),930px)}
+body:has(#liveMetrics:not([hidden])) aside section{padding-top:9px;padding-bottom:9px}
+body:has(#liveMetrics:not([hidden])) #heatmap span{line-height:23px}
+body:has(#liveMetrics:not([hidden])) #analytics,#heatsec,#controls{justify-content:initial}
+body:has(#liveMetrics:not([hidden])) #compare{min-height:0}
+@media(min-width:851px) and (max-height:960px){
+ body:has(#liveMetrics:not([hidden])) #list{min-height:0}
+ body:has(#liveMetrics:not([hidden])) .settings{row-gap:4px}
+ body:has(#liveMetrics:not([hidden])) aside section{padding-top:7px;padding-bottom:7px}
+ body:has(#liveMetrics:not([hidden])) #decisionDetail{padding-top:7px;padding-bottom:7px}
+ body:has(#liveMetrics:not([hidden])) #heatmap span{line-height:21px}
+}
+#decisionDetail[hidden]{display:none!important}
+@media(max-width:1250px){.tools label,.dragHint{display:none}.livebar input{width:75px}.tools .flex select{padding:7px 6px}}
+@media(max-width:850px){body:has(#liveMetrics:not([hidden])) #stage{height:60vw;min-height:350px}.metrics{gap:5px 10px}#configNote{margin-left:0}}
+
+.toplink,#deployBack{color:#a9ddd9;text-decoration:none;border:1px solid #355566;padding:6px 9px;border-radius:6px;font-size:12px;white-space:nowrap}.toplink:hover,#deployBack:hover{color:#77f4e4;background:#173a42}
+#deploymentBar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid #2e655f;background:#112d35;border-radius:8px;margin:-4px 0 12px}#deployModeTag{font-size:11px;color:#83e2d2;border:1px solid #3e756f;padding:3px 5px;border-radius:4px}#deployStrategy{font-size:13px;margin-left:6px}#deployDetails{display:block;margin-top:4px;font-size:11px;line-height:1.6}.deploy-right{display:flex;align-items:center;gap:10px;font-size:12px;color:#f6d087}#deployAudit[data-status="matched"]{color:#72ead0}#deployAudit[data-status="mismatch"]{color:#ff8877}
+body:has(#deploymentBar:not([hidden])) #stage{height:clamp(380px,calc(100dvh - 415px),875px)}#liveEvidence{font-size:11px;line-height:1.6;color:#9cded4;margin:4px 0}#liveEvidence .warn{color:#e7c889}.ev-row{display:grid;grid-template-columns:1fr auto;gap:4px;color:#c3d4de;line-height:1.45;font-size:11px;padding:4px 0;border-bottom:1px solid #293c4b}.ev-row small{grid-column:1/-1;font-size:10px}.ev-row.chosen{color:#61e6d1}.ev-row b{font-variant-numeric:tabular-nums}#perception{color:#9db8c7!important} 
+@media(max-width:850px){body:has(#deploymentBar:not([hidden])) #stage{height:60vw;min-height:350px}.toplink{font-size:10px;padding:5px}.deploy-right{flex-wrap:wrap}}
+#roundLog details{padding:0;border:0}#roundLog summary{color:#9fd4cd;cursor:pointer}#roundLog p{font-size:10px}.roundtab{overflow:auto;max-height:220px;margin:7px 0}.roundtab table{border-collapse:collapse;width:100%;font-size:11px;font-variant-numeric:tabular-nums}.roundtab th,.roundtab td{text-align:center;padding:4px 6px;border-bottom:1px solid #263d4a;white-space:nowrap}.roundtab th{position:sticky;top:0;background:#182d3b;color:#98bdc6}#reviewLink{color:#63ead4;background:#143937}#fast{color:#90e9dc}.livebar,header .flex{flex-wrap:wrap}header{height:auto!important;min-height:54px;padding-block:8px;flex-wrap:wrap}.tools{gap:6px}.tools .flex{gap:6px}body.archive #source,body.archive .sourcegroup,body.archive #historyTools{display:none!important}
+#onlineProfile{background:linear-gradient(120deg,#102c35,#101e2e);flex-shrink:0}
+#profileBars .item{margin:5px 0}#profileBars .item span{width:55px}
+#profileText{font-size:11px;line-height:1.5;color:#9ccbc9}
+@media(min-width:1251px) and (max-width:1580px){.tools .livebar label:not([for="liveOpp"]){display:none}.tools .livebar input{width:74px}.tools select{padding-inline:7px}.tools button{padding-inline:8px}.tools{gap:5px}}
+.serve{font-size:10px;color:#f7dc82;font-style:normal;visibility:hidden}
+.serve.on{visibility:visible}.score div.scored b{background:#5be5d0;color:#082822}.score div+div.scored b{background:#ffa767;color:#2a1507}
+#point{max-width:82%;white-space:normal;text-align:center;line-height:1.5}
+#point[data-team="1"]{border-color:#57e9d6;color:#b1fff2}
+#point[data-team="2"]{border-color:#ffab6d;color:#ffcc9c}
+#verdictHint{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:#081727e8;color:#d6e3ef;border-radius:5px;padding:5px 10px;font-size:11px;text-align:center}
+@media(max-width:850px){#point{top:28%;bottom:auto}#verdictHint{bottom:52px}header .flex{gap:5px}header b{display:none}}
+/* Keep the court dimensions and toolbar footprint stable across simulation requests. */
+#liveStatus{display:inline-block;min-width:9.5em;font-variant-numeric:tabular-nums}
+.render-options{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--sub);font-size:12px}
+.render-options select{font-size:12px;padding:5px 9px;background:#152636;border-color:#33485a}
+nav #fs{margin-left:0}
+.speed{min-width:91px}
+#stage{contain:layout paint size}
+body[data-quality=smooth] .vignette{box-shadow:inset 0 4px #050b12,inset 0 -4px #050b12}
+@media(max-width:850px){.render-options label{display:none}.render-options{margin-left:0}}
+@media(max-width:560px){.render-options select{font-size:10px;padding:4px 5px}}
+</style>
+<body>
+<header><div class="flex"><i class="mark"></i><strong>ShuttleLab</strong><b>智能战术实时仿真</b></div><div class="flex"><a class="toplink" href="/home">平台首页</a><a class="toplink" href="/validation">系统验证</a><a class="toplink" id="reviewLink" hidden>赛后分析 ↗</a><a class="toplink" id="backAdvisor" href="/advisor">战术决策中心 ↗</a><a class="toplink" href="/lab">对照实验 ↗</a><small>V2.0 · Smooth</small></div></header>
+<main>
+<div class="tools"><div class="flex sourcegroup"><select id="source" aria-label="运行模式"><option value="live">实时仿真</option><option value="history">历史回放</option></select><span id="liveStatus" role="status" data-kind="busy">连接本地引擎</span></div><div id="liveBar" class="flex livebar">
+<label for="liveOpp">P2 场景</label><select id="liveOpp" aria-label="模拟对手"><option value="Balanced">均衡型</option><option value="Attack">进攻型</option><option value="Control">控制型</option></select>
+<label for="profileMode">识别</label><select id="profileMode" aria-label="AI 对手建模方式"><option value="infer" selected>在线识别</option><option value="known">已知风格</option></select><label for="policy">P1</label><select id="policy" aria-label="P1策略"><option value="Adaptive">AI 智能决策</option><option value="Attack">固定进攻</option><option value="Balanced">固定均衡</option><option value="Control">固定控制</option><option value="Markov">马尔可夫</option></select>
+<label for="budget">搜索</label><select id="budget" aria-label="每个后继状态的搜索次数"><option value="128">128 / 状态</option><option value="512" selected>512 / 状态</option><option value="2048">2048 / 状态</option></select>
+<label for="seed">种子</label><input id="seed" aria-label="随机种子" type="number" min="0" max="4294967295" step="1" value="2026">
+<button id="newMatch" class="primary">新建对局</button><button id="saveTrace">导出记录</button><button id="fast" hidden>快速完赛</button></div><div class="flex" id="historyTools"><label for="game">模拟对手</label><select id="game" aria-label="模拟对手"><option value="0">均衡型对手</option><option value="1">进攻型对手</option><option value="2">控制型对手</option></select></div><div class="flex" id="rallyTools">
+<button id="back" aria-label="上一回合">‹</button><select id="rally" aria-label="选择回合"></select><button id="next" aria-label="下一回合">›</button></div><div class="flex"><span class="muted dragHint">拖动旋转 · 滚轮缩放</span><button id="reset">重置视图与回合</button></div></div>
+<div id="liveMetrics" class="metrics" hidden><span><i class="statusdot"></i><b id="historyStatus">等待计算</b></span><span>后端计算 <b id="latency">—</b></span><span>接口往返 <b id="roundtrip">—</b></span><span>累计 MC <b id="runs">0</b></span><span id="counts">0 拍 / 0 次搜索</span><span id="configNote">战术参数在下一次计算生效</span></div>
+<div id="deploymentBar" hidden><div><span id="deployModeTag">实验室部署</span> <b id="deployStrategy"></b><small id="deployDetails"></small></div><div class="deploy-right"><span id="deployAudit"></span><a id="deployBack" href="/advisor">返回实验依据 ↗</a></div></div>
+<div class="layout">
+<div id="view">
+<nav><button data-view="broadcast">转播视角</button><button data-view="top">战术俯视</button><button data-view="behind">后场</button><button data-view="side">侧面</button><button data-view="player">球员特写</button><div class="render-options"><label for="quality">画质</label><select id="quality" aria-label="渲染画质"><option value="smooth">极致流畅</option><option value="balanced" selected>均衡流畅</option><option value="high">高清画质</option></select></div><button id="fs">全屏 ⛶</button></nav>
+<div id="stage"><canvas id="court"></canvas><div class="vignette"></div><canvas id="overlay"></canvas>
+<div class="hud"><div class="score"><small id="scoreTitle">SHUTTLELAB  /  REPLAY</small><div id="scoreRow1"><strong>P1</strong><span>智能方 <i id="serve1" class="serve">●</i></span><b id="score1"></b></div><div id="scoreRow2"><strong>P2</strong><span>对手 <i id="serve2" class="serve">●</i></span><b id="score2"></b></div><footer id="shot"></footer></div>
+<div class="badge"><span id="viewName">转播</span><em id="rateLabel">1×</em><i></i><b id="model"></b></div>
+<div class="legend" id="legend"><span><i id="path"></i><span id="playedText">执行球路</span></span><span id="rec"><i></i><span id="guideText">推荐示意</span></span></div>
+<div class="speed">瞬时球速估计<b id="speed"></b></div><div id="point" hidden></div><div id="verdictHint" hidden></div></div>
+<div id="error" hidden>无法加载三维场景。请在启用图形加速的新版 Chrome 或 Edge 中打开。</div></div>
+<div class="playbar"><input type="range" id="seek" aria-label="回合时间轴" min="0" max="1000" value="0"><div class="control"><button id="play">▶　播放</button><button id="repeat">重播</button><button id="minus">上一拍</button><button id="plus">下一拍</button><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><label><input type="checkbox" id="loop">连续回合</label><span id="elapsed"></span><span id="num"></span></div></div>
+</div>
+<aside tabindex="0" aria-label="逐拍分析与场景控制">
+<section id="onlineProfile" hidden>
+ <div class="row"><h2>实时对手识别</h2><small id="profileCount"></small></div>
+ <div id="profileBars"></div><p id="profileText"></p>
+</section>
+<section id="analytics"><div class="row"><h2>逐拍分析</h2><span id="summary"></span></div><div class="row shotInfo"><span id="who"></span><b id="type"></b></div>
+<h3 id="action"></h3><small id="hint"></small><div id="list"></div><p id="compare"></p></section>
+<section id="decisionDetail" hidden><div class="row"><h3 id="liveDecisionTitle">下一拍决策</h3><small>逐拍计算</small></div><p id="perception"></p><b id="liveDecisionText"></b><p id="liveSample"></p><div id="liveEvidence"></div><details><summary>完整概率 · 候选评分 · MC 样本</summary><div id="liveDetailBody"></div></details></section>
+<section id="heatsec"><div class="row"><h3 id="heatSide"></h3><label><input type="checkbox" data-toggle="heat">叠加球场</label></div><div id="heatmap"></div><div class="row"><small>近网 → 后场</small><small id="zone"></small></div></section>
+<section id="roundLog" hidden><details><summary>比赛记录 · 已完成 <b id="completedCount">0</b> 回合</summary><div class="roundtab"><table><thead><tr><th>回合</th><th>得分方</th><th>比分</th><th>拍数</th><th>搜索</th></tr></thead><tbody id="roundLogBody"></tbody></table></div><p>完整逐拍模型状态、采样及搜索证据见上方「导出记录」。</p></details></section>
+<section id="controls"><div class="row"><h3>场景控制</h3><label><input id="inspect" type="checkbox">姿态检查</label></div>
+<div class="flex" style="margin-top:10px"><button data-player="0" class="active">P1 智能方</button><button data-player="1">P2 对手</button></div>
+<div id="posebox" hidden><div class="flex"><button data-pos="center" class="active">中场</button><button data-pos="front">网前</button><button data-pos="rear">后场</button></div><div class="flex"><button class="active" data-pose="ready">准备</button><button data-pose="serve">发球</button><button data-pose="overhead">高点击球</button><button data-pose="lunge">弓步</button></div></div>
+<div class="settings">
+<label>推荐虚线<input type="checkbox" data-toggle="guide"></label><label>轨迹拖尾<input type="checkbox" data-toggle="trail"></label><label>球员标签<input type="checkbox" data-toggle="labels"></label><label>击球闪光<input type="checkbox" data-toggle="fx"></label><label>体育馆<input type="checkbox" data-toggle="arena"></label><label>实时阴影<input type="checkbox" data-toggle="shadow" title="均衡/高清模式有效；极致流畅使用接触阴影"></label><label>球网<input type="checkbox" data-toggle="net"></label><label>羽毛球<input type="checkbox" data-toggle="ball"></label><label>放大羽毛球<input type="checkbox" data-toggle="zoom"></label></div></section>
+<details><summary>如何读懂画面里的概率和球路</summary><p>实时模式中 Python 后端逐拍采样转移，智能策略下对当前回球状态运行蒙特卡洛搜索。历史模式保留阶段三A的三局记录。选策后的六种技术概率与相应训练样本的场内九区频率加权，得到落点热区。行从上到下依次为前、中、后场，左右按击球方观察方向排列。</p><p>勾选“叠加球场”后，转播画面仅标出最高频率，战术俯视显示全部九格。黄虚线指向热区频率最高的区域，弧度参考概率最高的技术。彩色线展示已采样技术的示意轨迹。两条线的空间位置均为示意。战术胜率是回合收益估计，不能当成落点概率。</p><p>动画把区域样本与下一拍的技术姿势结合，场外或缺失区域回退到同类场内高频区。球员步法、飞行时间、落点与速度用于教学演示。终止拍的动画落点以模型判定为准：末拍击球者赢分表现为对方场内落地，接球者赢分表现为出界。出界只作示意，不能据此恢复真实失分原因。</p></details>
+</aside></div><div class="foot"><span id="footNote">阶段三A 模拟记录　·　球路、步法及速度为动画示意　·　热区按训练样本估算</span><span>空格 播放 / 暂停　　← → 逐拍切换</span></div>
+</main>
+<script>window.onerror=()=>{document.getElementById('error').hidden=false};window.MATCH=/*DATA*/;</script>
+<script>/*LICENSE BLOCK
+/*LICENSE*/
+*/
+/*three.min.js*/</script><script>/*arena.js*/</script><script>/*adjudication.js*/</script><script>/*replay.js*/</script></body></html>
