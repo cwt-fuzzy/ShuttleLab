@@ -199,3 +199,6 @@ The original ShuttleLab code is distributed under the [MIT License](LICENSE); th
 ---
 
 <p align="center"><b>ShuttleLab</b> · AI × Sports Engineering</p>
+[![Live Demo](https://img.shields.io/badge/Live_Demo-ShuttleLab_Online-14B8A6?style=for-the-badge)](https://shuttlelab-online.onrender.com/home)
+
+**[Launch ShuttleLab Online / 在线体验](https://shuttlelab-online.onrender.com/home)** · No installation required.
