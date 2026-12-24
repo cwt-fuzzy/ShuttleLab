@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: shuttlelab-online
+    runtime: python
+    plan: free
+    branch: online
+    buildCommand: pip install -r requirements_online.txt && python build_online.py
+    startCommand: gunicorn -c gunicorn_online.py online_server:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: ONLINE_SECRET
+        generateValue: true
+      - key: ONLINE_HTTPS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"

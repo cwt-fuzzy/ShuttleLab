@@ -1,0 +1,36 @@
+name: ShuttleLab Online candidate
+on:
+  push:
+    branches: [online]
+  pull_request:
+    branches: [online]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  online:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements_online.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements_online.txt
+      - run: python build_online.py
+      - run: node --check online_build/replay.js
+      - run: python -m compileall -q .
+      - run: python test_online.py
+      - run: python test_online_http.py
+      - run: python test_online_capacity.py
+      - run: python test_decision.py
+      - run: python test_platform.py
+      - run: node test_scoreboard.js

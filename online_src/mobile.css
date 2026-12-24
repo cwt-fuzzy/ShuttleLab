@@ -1,0 +1,37 @@
+/* Online-only layout. The original V2.0 local renderer is unchanged. */
+.online-note{font-size:12px;line-height:1.5;color:#9bb4c4;padding:9px 12px;margin-bottom:10px;background:#102432;border:1px solid #284858;border-radius:7px}
+@media(max-width:850px){
+ header{height:auto;min-height:58px;padding:9px 12px;align-items:flex-start;flex-wrap:wrap;gap:8px}
+ header>.flex{flex-wrap:wrap;gap:8px}header b{font-size:11px;white-space:normal}
+ header a.toplink{padding:8px 9px;min-height:36px;font-size:12px}
+ main{padding:10px}
+ .tools{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+ .tools .sourcegroup,.tools #rallyTools{flex-wrap:wrap;align-items:center}
+ .tools #liveBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ .tools #liveBar label{display:block;align-self:end;grid-column:1/-1;margin-top:1px;font-size:11px}
+ .tools #liveBar select,.tools #liveBar input,.tools #liveBar button{width:100%;min-width:0;max-width:100%;height:42px;font-size:13px}
+ .tools #liveBar label{display:none}
+ .tools #liveBar #seed{width:100%;box-sizing:border-box}
+ #liveStatus{white-space:normal;overflow-wrap:anywhere}
+ #stage{height:clamp(290px,75vw,540px);min-height:290px}
+ nav{justify-content:flex-start;gap:4px}nav button,nav #fs,.render-options select{min-height:39px;font-size:12px;padding:7px 8px}
+ .control button,.control select,.control #play{min-height:42px;font-size:13px}
+ .control label{min-height:38px}input[type=checkbox]{width:18px;height:18px}
+ .control #elapsed{margin-left:0}
+ #seek{height:16px;margin:0 0 10px}
+ #view,aside{max-width:100%;min-width:0}
+ aside{min-height:0;padding-bottom:12px}
+ .settings{grid-template-columns:1fr 1fr}aside section,aside details{padding:12px}
+ .metrics{flex-wrap:wrap;white-space:normal;min-height:0;height:auto}
+ #point{top:44%;max-width:85%;text-align:center}
+}
+@media(max-width:480px){
+ header strong{font-size:20px}header .mark{width:22px;height:20px}
+ #stage{height:310px;min-height:310px}
+ .badge{top:10px;right:9px} .score{width:126px}
+ .online-note{font-size:11px}
+ .control #play{flex:1 0 100%}
+ .control #elapsed,#num{font-size:11px}
+ .foot{font-size:10px;line-height:1.5}
+}
+header strong,.score small,.score b,.badge em,.speed b,.item b,#heatmap span{font-family:Arial,"Noto Sans CJK SC",sans-serif}

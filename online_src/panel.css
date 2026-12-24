@@ -1,0 +1,12 @@
+.online-hero{min-height:300px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;background:linear-gradient(115deg,#102736,#0b1624);padding:25px;margin:24px 0 16px;border:1px solid #30545b;border-radius:14px}
+.online-hero img{width:100%;display:block;border:1px solid #335a60;border-radius:8px}
+.online-hero h1{font:800 clamp(31px,4vw,58px)/1.1 Arial;margin:12px 0 10px}.online-hero p{margin:10px 0 20px;max-width:560px}
+.limit-note{border:1px solid #385065;background:#132438;border-radius:8px;padding:12px 15px;margin:12px 0;color:#b6cbdc;font-size:13px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.formgrid label{display:flex;flex-direction:column;gap:7px;color:#a8bdcd}
+.formgrid input,.formgrid select{min-width:0;width:100%;height:44px;padding:8px 12px;border-radius:7px;background:#142536;color:#eff5fa;border:1px solid #3a5268;font:inherit}
+.big{font-size:20px;color:var(--teal);font-weight:bold}.result-card{display:flex;flex-direction:column;gap:8px}
+.metricbar{height:9px;border-radius:6px;background:#24384b;overflow:hidden}.metricbar i{display:block;height:100%;background:#50d9c9}
+@media(max-width:700px){.online-hero{grid-template-columns:1fr;padding:17px}.online-hero h1{font-size:37px}.online-hero img{order:-1}.formgrid{grid-template-columns:1fr}.actions .btn,.actions button,button,select{min-height:42px}.top nav{gap:12px;justify-content:flex-start}.top nav a{padding:12px 2px}.panel{padding:13px}.brand small{font-size:10px}.four{gap:8px}.kpi strong{font-size:22px}}
+/* Include a generic fallback for hosts that don't have Microsoft/Arial fonts. */
+.online-hero h1,.brand,.kicker,.kpi strong,.readout{font-family:Arial,"Noto Sans CJK SC",sans-serif}

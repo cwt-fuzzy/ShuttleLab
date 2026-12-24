@@ -29,3 +29,6 @@ results_v2_advisor/jobs/
 results_v2_advisor/sensitivity_jobs/
 # Optional experiment scratch directories
 results_v2_decision_quick/
+
+# ShuttleLab Online generated assets and runtime (build with build_online.py)
+online_build/

@@ -1,0 +1,198 @@
+{
+  "api": {
+    "status": "PASS",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "kernel_sha256": "016243233d92d2561a6641633ec56c9a48b30da75803c308fd15c19352a492ce",
+    "seed": 2027,
+    "score": [
+      15,
+      21
+    ],
+    "shots": 343,
+    "searches": 151,
+    "observations": 156,
+    "rollouts": 84480,
+    "full_matches": 2,
+    "chunks": 32,
+    "chunk_ms_median": 62.49679149999565,
+    "chunk_ms_p95": 127.13587394996466,
+    "mini_attempted": 2,
+    "mini_elapsed_seconds": 0.373946683999975,
+    "notes": "Flask test client, local execution; no network or GPU timing. Two equal-seed traces matched ignoring timing and archive metadata."
+  },
+  "capacity": {
+    "status": "PASS",
+    "retained_games": 8,
+    "ninth_client_rejected": true,
+    "games": [
+      {
+        "seed": 2026,
+        "budget": 512,
+        "score": [
+          21,
+          14
+        ],
+        "points": 35,
+        "shots": 373,
+        "searches": 167,
+        "rollouts": 367104
+      },
+      {
+        "seed": 2027,
+        "budget": 128,
+        "score": [
+          11,
+          21
+        ],
+        "points": 32,
+        "shots": 374,
+        "searches": 174,
+        "rollouts": 97920
+      },
+      {
+        "seed": 2028,
+        "budget": 128,
+        "score": [
+          21,
+          17
+        ],
+        "points": 38,
+        "shots": 420,
+        "searches": 192,
+        "rollouts": 107008
+      },
+      {
+        "seed": 2029,
+        "budget": 128,
+        "score": [
+          15,
+          21
+        ],
+        "points": 36,
+        "shots": 301,
+        "searches": 135,
+        "rollouts": 74112
+      },
+      {
+        "seed": 2030,
+        "budget": 128,
+        "score": [
+          21,
+          19
+        ],
+        "points": 40,
+        "shots": 353,
+        "searches": 155,
+        "rollouts": 85376
+      },
+      {
+        "seed": 2031,
+        "budget": 128,
+        "score": [
+          21,
+          19
+        ],
+        "points": 40,
+        "shots": 413,
+        "searches": 189,
+        "rollouts": 106624
+      },
+      {
+        "seed": 2032,
+        "budget": 128,
+        "score": [
+          18,
+          21
+        ],
+        "points": 39,
+        "shots": 444,
+        "searches": 203,
+        "rollouts": 114048
+      },
+      {
+        "seed": 2033,
+        "budget": 128,
+        "score": [
+          17,
+          21
+        ],
+        "points": 38,
+        "shots": 330,
+        "searches": 146,
+        "rollouts": 85120
+      }
+    ],
+    "score_combinations": {
+      "H2_W2": 63,
+      "H2_W1": 78,
+      "H1_W1": 67,
+      "H1_W2": 90
+    },
+    "total_points": 298,
+    "total_shots": 3008,
+    "total_searches": 1361,
+    "chunk_ms_p95": 278.03408600016155,
+    "process_peak_rss_mib_linux": 118.140625,
+    "wall_seconds": 21.203574484,
+    "note": "Round-robin local Flask test client, 8 retained full games; RSS includes test process and reference data. Not simultaneous CPU throughput or Render memory."
+  },
+  "http": {
+    "status": "PASS",
+    "server": "Gunicorn 23 / one gthread worker / TCP loopback",
+    "http_routes": 7,
+    "create_step_stale_isolation": true,
+    "mini_batch": true
+  },
+  "browser": {
+    "status": "PASS",
+    "browser": "Chromium / software WebGL, emulated viewports",
+    "checks": [
+      {
+        "quality": "balanced",
+        "width": 1058,
+        "height": 634,
+        "score": [
+          0,
+          0
+        ],
+        "resizes": 1,
+        "revision": 1,
+        "played_revision": 2,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "mobile": false,
+        "errors": [],
+        "no_horizontal_overflow": true,
+        "mini_experiment_ui": true
+      },
+      {
+        "quality": "smooth",
+        "width": 312,
+        "height": 297,
+        "score": [
+          0,
+          0
+        ],
+        "resizes": 2,
+        "revision": 1,
+        "played_revision": 2,
+        "touch_zoom": true,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "mobile": true,
+        "errors": [],
+        "no_horizontal_overflow": true
+      }
+    ]
+  },
+  "original_regression": {
+    "decision": "PASS: probability normalization, empirical support, reproducibility, same opponent, Bellman cross-check, shot alternation, scoring and 3D trace consistency\n",
+    "platform": "PASS: 4E example, endpoint/report downloads, tampered record rejection, import, fixed and adaptive, fast-finish parity and mixed configurations.\n",
+    "score": "{\n  status: 'PASS',\n  fixtures: 1691,\n  combinations: { H2_W1: 530, H1_W2: 496, H2_W2: 345, H1_W1: 320 },\n  landing_checks: 11837,\n  hud_checks: 6764\n}\n"
+  }
+}

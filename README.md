@@ -21,6 +21,15 @@
   <a href="THIRD_PARTY_NOTICES.md">Data &amp; licenses</a>
 </p>
 
+## ShuttleLab Online · 云端体验版（候选）
+
+> **Online 候选版 / 5A–5C** — 保留 V2.0 本地全功能，新增独立云端服务。尚未公网部署。
+
+- Windows 本地体验：解压后双击 `START_ONLINE.bat`，浏览器进入 `http://127.0.0.1:8000/home`。
+- 云端：使用独立 `online` 分支、`render.yaml`、Gunicorn 与会话限额；详见 [云端部署与维护手册](docs/ONLINE_GUIDE.zh-CN.md)。
+- 模型不重训；真实逐拍推理、在线风格识别、MC 搜索、原三维渲染与赛后报告。轻量试验和参考科研证据均可查看。
+- 当前候选版不承诺生产级并发或持久保存；请在会话内导出比赛记录。
+
 ---
 
 <table width="100%">
